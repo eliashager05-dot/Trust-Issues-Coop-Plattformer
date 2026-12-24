@@ -155,7 +155,7 @@ func test_chaos_on_real_level() -> void:
 	# Drop the pair at every station, so the whole course gets abused.
 	var stations: Array[Vector3] = [
 		Vector3(0, 0.1, 0), Vector3(0, 1.6, -19), Vector3(0, 1.6, -25),
-		Vector3(0, 1.6, -33.5), Vector3(0, 4.2, -42), Vector3(0, 4.7, -58),
+		Vector3(0, 0.1, -33.5), Vector3(0, 4.2, -42), Vector3(0, 4.7, -58),
 	]
 	for run in 24:
 		var station := stations[run % stations.size()]
@@ -167,6 +167,7 @@ func test_chaos_on_real_level() -> void:
 			for input: ScriptedCommandSource in [world.input_a, world.input_b]:
 				input.move = Vector3.FORWARD.rotated(Vector3.UP, random.randf_range(-PI, PI))
 				input.jump_held = random.randf() < 0.5
+				input.pull_held = random.randf() < 0.25
 				if random.randf() < 0.5:
 					input.press_jump()
 			await world.seconds(0.25)
@@ -221,7 +222,7 @@ func test_wall_needs_a_friend() -> void:
 	add_child(world)
 	world.add_child(LEVEL.instantiate())
 	# Alone from the floor: too high.
-	world.start(Vector3(0, 1.6, -35.4), Vector3(2, 1.6, -34.4))
+	world.start(Vector3(0, 0.1, -35.4), Vector3(2, 0.1, -34.4))
 	await world.seconds(0.3)
 	world.input_a.move = Vector3.FORWARD
 	world.input_a.press_jump()
@@ -230,14 +231,16 @@ func test_wall_needs_a_friend() -> void:
 	# From the partner's head: works.
 	world.input_a.move = Vector3.ZERO
 	world.simulation.teleport([
-		Transform3D(Basis.IDENTITY, Vector3(0, 3.05, -35.4)),
-		Transform3D(Basis.IDENTITY, Vector3(0, 1.6, -35.4)),
+		Transform3D(Basis.IDENTITY, Vector3(0, 1.55, -35.4)),
+		Transform3D(Basis.IDENTITY, Vector3(0, 0.1, -35.4)),
 	])
 	await world.seconds(0.2)
 	world.input_a.press_jump()
 	await world.seconds(0.1)
 	world.input_a.move = Vector3.FORWARD
 	await world.seconds(0.9)
+	world.input_a.press_jump()
+	await world.seconds(0.6)
 	_check_greater("a jump from the partner's head reaches the top", world.a.global_position.y, 4.0)
 	# Then the one on top hauls the other one up.
 	await world.seconds(0.3)
@@ -249,6 +252,179 @@ func test_wall_needs_a_friend() -> void:
 		await world.seconds(0.5)
 	_check_greater("the partner can be hauled up", world.b.global_position.y, 4.0)
 	_finish(world)
+
+
+func test_grab_and_climb_ledge() -> void:
+	var world := TestWorld.new()
+	add_child(world)
+	world.add_block(Vector3.ZERO, Vector3(20, 1, 20))
+	world.add_block(Vector3(0, 2.8, -5), Vector3(6, 2.8, 6))
+	world.start(Vector3(0, 0.1, -1.4), Vector3(2, 0.1, 1))
+	await world.seconds(0.3)
+	world.input_a.move = Vector3.FORWARD
+	world.input_a.press_jump()
+	await world.seconds(0.8)
+	_check_true("falling player catches the edge", world.a.state == Player.State.HANGING)
+	_check_near("hangs below the edge", world.a.global_position.y, 2.8 - 1.25, 0.1)
+	await world.seconds(1.0)
+	_check_true("hangs for as long as they like", world.a.state == Player.State.HANGING)
+	world.input_a.press_jump()
+	await world.seconds(0.8)
+	_check_near("jump climbs up", world.a.global_position.y, 2.8, 0.05)
+	_check_true("stands on top", world.a.is_on_floor() and world.a.state == Player.State.NORMAL)
+	# And letting go by steering away.
+	world.input_a.move = Vector3.ZERO
+	world.simulation.teleport([
+		Transform3D(Basis.IDENTITY, Vector3(0, 0.1, -1.4)),
+		Transform3D(Basis.IDENTITY, Vector3(2, 0.1, 1)),
+	])
+	await world.seconds(0.2)
+	world.input_a.move = Vector3.FORWARD
+	world.input_a.press_jump()
+	await world.seconds(0.8)
+	world.input_a.move = Vector3.BACK
+	await world.seconds(0.6)
+	_check_true("steering away lets go", world.a.is_on_floor())
+	_finish(world)
+
+
+func test_hard_landing_tumbles() -> void:
+	var world := _flat_world(2.0)
+	await world.seconds(0.3)
+	world.input_a.press_jump()
+	await world.seconds(1.0)
+	_check_true("a normal jump keeps the player upright", world.a.state == Player.State.NORMAL)
+	var tumbles := [0]
+	world.a.tumbled.connect(func(_impact: float) -> void: tumbles[0] += 1)
+	world.simulation.teleport([
+		Transform3D(Basis.IDENTITY, Vector3(-1, 6.5, 0)),
+		Transform3D(Basis.IDENTITY, Vector3(1, 6.5, 0)),
+	])
+	await world.seconds(1.0)
+	_check_true("a long fall knocks the player over", world.a.state == Player.State.TUMBLING)
+	world.input_a.move = Vector3.LEFT
+	await world.seconds(3.0)
+	_check_true("the player gets up again", world.a.state == Player.State.NORMAL)
+	_check_true("and only fell over once", tumbles[0] == 1)
+	_check_near("standing on the floor", world.a.global_position.y, 0.0, 0.05)
+	_check_less("and can run again", world.a.velocity.x, -4.0)
+	_finish(world)
+
+
+func test_brace_against_yank() -> void:
+	var world := _flat_world(3.0)
+	await world.seconds(0.5)
+	world.a.take_yank(14.0)
+	_check_true("a standing player survives a medium yank", world.a.state == Player.State.NORMAL)
+	world.input_a.pull_held = true
+	await world.seconds(0.1)
+	world.a.take_yank(30.0)
+	_check_true("a bracing player survives any yank", world.a.state == Player.State.NORMAL)
+	world.input_a.pull_held = false
+	await world.seconds(0.1)
+	world.a.take_yank(30.0)
+	_check_true("a careless one does not", world.a.state == Player.State.TUMBLING)
+	_finish(world)
+
+
+func test_pull_partner_along_floor() -> void:
+	var world := _flat_world(5.4)
+	await world.seconds(0.5)
+	world.input_a.pull_held = true
+	await world.seconds(2.5)
+	_check_less("the rope gets shorter", world.distance(), 3.6)
+	_check_less("the puller stays put", absf(world.a.global_position.x + 2.7), 0.8)
+	_check_less("the rope gets no slack", world.rope.stretch(), 0.6)
+	world.input_a.pull_held = false
+	await world.seconds(2.0)
+	_check_near("the rope is paid out again", world.rope.reel, 0.0, 0.001)
+	world.reset_stats()
+	await world.seconds(1.0)
+	_check_less("rope comes to rest", world.max_link_speed, 0.5)
+	_finish(world)
+
+
+func test_pull_dangling_partner_up() -> void:
+	var world := _cliff_world()
+	world.input_b.move = Vector3.RIGHT
+	await world.seconds(1.5)
+	world.input_b.move = Vector3.ZERO
+	await world.seconds(3.0)
+	var hanging_at := world.b.global_position.y
+	world.input_a.pull_held = true
+	await world.seconds(2.0)
+	_check_greater("pulling lifts the partner", world.b.global_position.y, hanging_at + 1.5)
+	_check_true("the puller keeps standing", world.a.is_on_floor())
+	world.input_b.move = Vector3.LEFT
+	for i in 10:
+		if world.b.is_on_floor():
+			break
+		world.input_b.press_jump()
+		await world.seconds(0.5)
+	_check_greater("and the partner gets on top", world.b.global_position.y, -0.1)
+	_finish(world)
+
+
+func test_dangling_player_climbs_rope() -> void:
+	var world := _cliff_world()
+	world.input_b.move = Vector3.RIGHT
+	await world.seconds(1.5)
+	world.input_b.move = Vector3.ZERO
+	await world.seconds(3.0)
+	var hanging_at := world.b.global_position.y
+	world.input_b.pull_held = true
+	await world.seconds(2.0)
+	_check_greater("pulling climbs the rope", world.b.global_position.y, hanging_at + 1.5)
+	_check_true("the partner still holds", world.a.is_on_floor())
+	_finish(world)
+
+
+func test_pump_swing() -> void:
+	var world := TestWorld.new()
+	add_child(world)
+	world.add_block(Vector3.ZERO, Vector3(1.2, 1, 1.2))
+	world.start(Vector3(0, 0.1, 0), Vector3(0.2, -5.6, 0.9))
+	await world.seconds(2.0)
+	var widest := 0.0
+	for i in 160:
+		# Always push the way the swing already goes.
+		var way := signf(world.b.velocity.x)
+		world.input_b.move = Vector3(way if way != 0.0 else 1.0, 0, 0)
+		await world.seconds(0.05)
+		widest = maxf(widest, absf(world.b.global_position.x - world.a.global_position.x))
+	_check_greater("pumping swings far out", widest, 3.0)
+	_check_true("the holder stays on the post", world.a.global_position.y > -0.5)
+	_finish(world)
+
+
+func test_ragdoll_follows_player() -> void:
+	var game: Game = GAME.instantiate()
+	add_child(game)
+	for i in 30:
+		await get_tree().physics_frame
+	var player := game.players[0]
+	player.velocity = Vector3(3, 5, 0)
+	player.tumble(20.0)
+	var ragdoll: PlayerRagdoll = player.get_node("Visual")._ragdoll
+	var worst := 0.0
+	for i in 90:
+		await get_tree().physics_frame
+		if ragdoll.is_active():
+			var center := player.global_position + PlayerRagdoll.PLAYER_CENTER
+			worst = maxf(worst, ragdoll.torso.global_position.distance_to(center))
+	_check_true("ragdoll appeared", worst > 0.0)
+	_check_less("ragdoll stays with the player", worst, 0.8)
+	for i in 300:
+		await get_tree().physics_frame
+	_check_true("ragdoll is gone after getting up", not ragdoll.is_active())
+	player.tumble(20.0)
+	for i in 10:
+		await get_tree().physics_frame
+	game.respawn()
+	for i in 5:
+		await get_tree().physics_frame
+	_check_true("respawning ends a tumble", player.state == Player.State.NORMAL and not ragdoll.is_active())
+	game.free()
 
 
 func test_keyboard_controls() -> void:
@@ -275,6 +451,13 @@ func test_keyboard_controls() -> void:
 	))
 	_key(KEY_SPACE, false)
 	_key(KEY_ENTER, false)
+	_key(KEY_E, true)
+	_key(KEY_O, true)
+	for i in 5:
+		await get_tree().physics_frame
+	_check_true("E and O pull the rope", game.players[0].is_pulling and game.players[1].is_pulling)
+	_key(KEY_E, false)
+	_key(KEY_O, false)
 	var yaw := game.cameras[1].yaw
 	var other_yaw := game.cameras[0].yaw
 	_key(KEY_J, true)

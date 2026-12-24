@@ -7,9 +7,10 @@ extends Node3D
 ## ledges. Its ends are pinned to the players.
 ##
 ## Players are CharacterBody3D, which the physics engine treats as immovable, so
-## joints alone could never pull them. apply_tension() closes that loop: it
-## measures how far the chain is stretched and pulls both players along the
-## direction the rope leaves them. Around a ledge that acts like a pulley.
+## joints alone could never pull them. apply_tension() closes that loop: it finds
+## the shortest way the chain could run around the corners it lies on, and when
+## that is longer than the rope, pulls both players along the direction the rope
+## leaves them. Around a ledge that acts like a pulley.
 
 ## Emitted when a slack rope goes tight. Strength is the separating speed in m/s.
 signal snapped_tight(strength: float)
@@ -17,6 +18,8 @@ signal snapped_tight(strength: float)
 const BUILD_DELAY_TICKS := 3
 ## Extra stretch over which the damping fades in, in metres.
 const DAMPING_RAMP := 0.1
+## What the rope can bend around.
+const WORLD_LAYER := 1
 
 @export_group("Shape")
 @export_range(4, 40) var link_count := 16
@@ -37,6 +40,14 @@ const DAMPING_RAMP := 0.1
 ## Upper bound for one pull, in m/s². Protects against glitches.
 @export var max_pull := 400.0
 
+@export_group("Reeling")
+## Metres of rope that pulling players can take in.
+@export var max_reel := 3.3
+@export var reel_in_speed := 2.4
+@export var reel_out_speed := 4.0
+## Reeling stalls while the rope pulls harder than this, in m/s².
+@export var reel_strength := 90.0
+
 @export_group("Collision")
 @export_flags_3d_physics var link_layer := 4
 @export_flags_3d_physics var link_mask := 9
@@ -45,6 +56,8 @@ var player_a: Player
 var player_b: Player
 ## Current pull on each player, in m/s².
 var tension := 0.0
+## Metres of rope taken in right now.
+var reel := 0.0
 
 var _links: Array[RigidBody3D] = []
 var _joints: Array[PinJoint3D] = []
@@ -71,6 +84,7 @@ func rebuild() -> void:
 	_joints.clear()
 	_links.clear()
 	tension = 0.0
+	reel = 0.0
 	_was_tight = false
 	_ticks_until_build = BUILD_DELAY_TICKS
 
@@ -85,13 +99,39 @@ func _build() -> void:
 	_joints.append(_create_joint(points[link_count], _links[link_count - 1], player_b))
 
 
+## Length of the relaxed rope, without what has been reeled in.
 func rest_length() -> float:
-	return link_count * link_length
+	return link_count * link_length - reel
 
 
-## Length of the path the rope takes right now, including bends.
+## Length the rope needs right now if it were pulled tight around its corners.
 func current_length() -> float:
+	return _path_length(get_taut_points())
+
+
+## The chain with everything slack taken out: only the ends and real corners.
+##
+## The links themselves sag, swing and stretch under their own weight, so their
+## raw length says little about how hard the rope pulls.
+func get_taut_points() -> PackedVector3Array:
 	var points := get_points()
+	var space := get_world_3d().direct_space_state
+	var last := points.size() - 1
+	var taut := PackedVector3Array([points[0]])
+	var from := 0
+	while from < last:
+		var to := last
+		while to > from + 1:
+			var ray := PhysicsRayQueryParameters3D.create(points[from], points[to], WORLD_LAYER)
+			if space.intersect_ray(ray).is_empty():
+				break
+			to -= 1
+		taut.append(points[to])
+		from = to
+	return taut
+
+
+func _path_length(points: PackedVector3Array) -> float:
 	var length := 0.0
 	for i in range(1, points.size()):
 		length += points[i - 1].distance_to(points[i])
@@ -132,7 +172,9 @@ func apply_tension(delta: float) -> void:
 		_ticks_until_build -= 1
 		if _ticks_until_build <= 0:
 			_build()
-	var over := stretch() - slack_tolerance
+	_update_reel(delta)
+	var points := get_taut_points()
+	var over := _path_length(points) - rest_length() - slack_tolerance
 	if over <= 0.0 or _links.is_empty():
 		tension = 0.0
 		_was_tight = false
@@ -140,11 +182,9 @@ func apply_tension(delta: float) -> void:
 		player_b.apply_rope_impulse(Vector3.ZERO, delta)
 		return
 
-	var points := get_points()
 	var last := points.size() - 1
-	# The second link is far enough away to give a steady direction.
-	var pull_a := points[0].direction_to(points[2])
-	var pull_b := points[last].direction_to(points[last - 2])
+	var pull_a := points[0].direction_to(points[1])
+	var pull_b := points[last].direction_to(points[last - 1])
 	var separating := -(player_a.velocity.dot(pull_a) + player_b.velocity.dot(pull_b))
 
 	if not _was_tight and separating > 0.5:
@@ -160,6 +200,28 @@ func apply_tension(delta: float) -> void:
 	tension = impulse / delta
 	player_a.apply_rope_impulse(pull_a * impulse, delta)
 	player_b.apply_rope_impulse(pull_b * impulse, delta)
+
+
+## Takes rope in while anyone pulls and pays it out again afterwards.
+func _update_reel(delta: float) -> void:
+	var before := reel
+	if not (player_a.is_pulling or player_b.is_pulling):
+		reel = maxf(reel - reel_out_speed * delta, 0.0)
+	elif tension < reel_strength:
+		reel = minf(reel + reel_in_speed * delta, max_reel)
+	if reel != before and not _links.is_empty():
+		_apply_link_length()
+
+
+## Moves the joints along the links, so the whole chain really gets shorter.
+func _apply_link_length() -> void:
+	var half := Vector3.UP * rest_length() / link_count * 0.5
+	for i in _joints.size():
+		var joint := _joints[i].get_rid()
+		if i > 0:
+			PhysicsServer3D.pin_joint_set_local_a(joint, half)
+		if i < link_count:
+			PhysicsServer3D.pin_joint_set_local_b(joint, -half)
 
 
 ## An upright arc with the full length of the rope, so a new rope starts relaxed

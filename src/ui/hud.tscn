@@ -126,7 +126,7 @@ offset_right = -24
 offset_bottom = 0
 vertical_alignment = 2
 autowrap_mode = 2
-text = "WASD move   Space jump   Mouse look
+text = "WASD move   Space jump   Mouse look   E or click: pull rope
 Second gamepad works too"
 label_settings = SubResource("LabelSettings_5")
 
@@ -141,6 +141,6 @@ offset_right = -24
 offset_bottom = 0
 vertical_alignment = 2
 autowrap_mode = 2
-text = "Arrows move   Right Shift or Enter jump   J L I K look
-First gamepad: sticks and A     R respawn   F1 hide help   Esc pause"
+text = "Arrows move   Right Shift or Enter jump   J L I K look   Right Ctrl or O: pull rope
+First gamepad: sticks, A and X     R respawn   F1 hide help   Esc pause"
 label_settings = SubResource("LabelSettings_6")

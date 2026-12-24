@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://src/camera/orbit_camera.tscn" id="9_orbit_camera"]
 [ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="10_hud"]
 [ext_resource type="PackedScene" path="res://src/ui/pause_menu.tscn" id="11_pause_menu"]
+[ext_resource type="PackedScene" path="res://src/audio/player_sounds.tscn" id="12_player_sounds"]
+[ext_resource type="PackedScene" path="res://src/audio/rope_sounds.tscn" id="13_rope_sounds"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1_game")
@@ -23,12 +25,22 @@ display_name = "Blame"
 
 [node name="Visual" parent="Players/Blame" instance=ExtResource("6_blame_visual")]
 
+[node name="Sounds" parent="Players/Blame" instance=ExtResource("12_player_sounds")]
+voice_pitch = 0.85
+pan = -0.35
+
 [node name="Excuse" parent="Players" instance=ExtResource("5_player")]
 display_name = "Excuse"
 
 [node name="Visual" parent="Players/Excuse" instance=ExtResource("7_excuse_visual")]
 
+[node name="Sounds" parent="Players/Excuse" instance=ExtResource("12_player_sounds")]
+voice_pitch = 1.2
+pan = 0.35
+
 [node name="Rope" parent="." instance=ExtResource("8_rope")]
+
+[node name="Sounds" parent="Rope" instance=ExtResource("13_rope_sounds")]
 
 [node name="CoopSimulation" type="Node" parent="."]
 script = ExtResource("3_coop_simulation")
