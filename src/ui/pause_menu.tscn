@@ -40,6 +40,7 @@ theme_override_constants/separation = 14
 [node name="Title" type="Label" parent="Center/Buttons"]
 text = "Taking a break
 from each other"
+unique_name_in_owner = true
 horizontal_alignment = 1
 label_settings = SubResource("LabelSettings_1")
 
@@ -52,6 +53,12 @@ unique_name_in_owner = true
 [node name="Restart" type="Button" parent="Center/Buttons"]
 custom_minimum_size = Vector2(320, 56)
 text = "Restart level"
+theme_override_font_sizes/font_size = 24
+unique_name_in_owner = true
+
+[node name="Leave" type="Button" parent="Center/Buttons"]
+custom_minimum_size = Vector2(320, 56)
+text = "Leave to menu"
 theme_override_font_sizes/font_size = 24
 unique_name_in_owner = true
 

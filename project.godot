@@ -12,8 +12,12 @@ config_version=5
 
 config/name="Trust Issues"
 config/description="Two friends, one rope, zero trust."
-run/main_scene="res://scenes/game.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+Net="*res://src/net/net_session.gd"
 
 [display]
 

@@ -90,6 +90,19 @@ text = "Falls: 0"
 horizontal_alignment = 2
 label_settings = SubResource("LabelSettings_3")
 
+[node name="Network" type="Label" parent="."]
+visible = false
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -424
+offset_top = 60
+offset_right = -24
+offset_bottom = 90
+horizontal_alignment = 2
+label_settings = SubResource("LabelSettings_5")
+
 [node name="Message" type="Label" parent="."]
 anchor_left = 0
 anchor_top = 0.16
@@ -144,3 +157,18 @@ autowrap_mode = 2
 text = "Arrows move   Right Shift or Enter jump   J L I K look   Right Ctrl or O: pull rope
 First gamepad: sticks, A and X     R respawn   F1 hide help   Esc pause"
 label_settings = SubResource("LabelSettings_6")
+
+[node name="Single" type="Label" parent="Help"]
+visible = false
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 24
+offset_top = 0
+offset_right = -24
+offset_bottom = 0
+vertical_alignment = 2
+text = "WASD move   Space jump   Mouse look   E or click: pull rope
+Gamepad: sticks, A jump, X pull     R respawn   F1 hide help   Esc menu"
+label_settings = SubResource("LabelSettings_5")

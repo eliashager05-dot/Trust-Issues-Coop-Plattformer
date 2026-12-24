@@ -89,13 +89,13 @@ positional_shadow_atlas_size = 0
 
 [node name="PlayerOne" type="Node" parent="Input" node_paths=PackedStringArray("camera")]
 script = ExtResource("4_local_command_source")
-action_prefix = "p1"
+action_prefixes = Array[String](["p1"])
 camera = NodePath("../../Screen/Views/Left/SubViewport/OrbitCamera")
 use_mouse_look = true
 
 [node name="PlayerTwo" type="Node" parent="Input" node_paths=PackedStringArray("camera")]
 script = ExtResource("4_local_command_source")
-action_prefix = "p2"
+action_prefixes = Array[String](["p2"])
 camera = NodePath("../../Screen/Views/Right/SubViewport/OrbitCamera")
 use_mouse_look = false
 

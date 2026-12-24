@@ -150,6 +150,29 @@ func teleport(target: Transform3D) -> void:
 	reset_physics_interpolation()
 
 
+## Everything a machine needs to know to continue this player's movement.
+func save_state() -> Array:
+	return [
+		global_position, velocity, state, _ledge_point, ledge_direction, _tumble_time, _climb_time
+	]
+
+
+## Takes over what the player is doing. Position and velocity are left alone,
+## because those get corrected smoothly.
+func load_state(saved: Array) -> void:
+	var new_state: State = saved[2]
+	if new_state == State.TUMBLING:
+		_tumble_grace_left = 0.0
+		tumble((saved[1] as Vector3).length())
+	elif state == State.TUMBLING:
+		_set_height(_standing_height)
+	state = new_state
+	_ledge_point = saved[3]
+	ledge_direction = saved[4]
+	_tumble_time = saved[5]
+	_climb_time = saved[6]
+
+
 func is_held_by_rope() -> bool:
 	return _rope_support_left > 0.0 and not is_on_floor()
 

@@ -22,6 +22,7 @@ Godot then simulates the rope links and loose props.
 | `src/simulation` | The tick order above |
 | `src/world` | Building blocks, props and decoration for levels |
 | `src/game` | Connects level, players, cameras and UI; respawning |
+| `src/net` | Online play, see below |
 | `src/ui` | HUD and pause menu |
 | `levels` | One scene per level, with a `Level` script on the root |
 
@@ -56,12 +57,21 @@ shorter together. No links are added or removed, which keeps the chain calm.
 The floppy body you see during a tumble is `PlayerRagdoll`. It is decoration: its torso chases the
 bouncing ball, and arms and feet dangle from the torso.
 
-## Ready for online play
+## Online play
 
-- Players never read input. A network source can replace `LocalCommandSource`.
-- The host can run `CoopSimulation` for both players. Player transforms, velocities, states and
-  the reel are what to send. Each machine can run its own ragdolls. The rope can be simulated locally from the two ends, so links need not be synchronised.
-- Cameras, animation and UI only read the simulation, so they stay local.
+Two machines, one of them hosts. `src/net` has the parts:
+
+- `net_session.gd` (autoload `Net`): connecting, leaving and all RPCs.
+- `online_sync.gd`: keeps both games in agreement. Exists only while playing online.
+- `remote_command_source.gd`: on the host, plays back the friend's commands.
+- `echo_command_source.gd`: on the friend's machine, repeats what the host was last seen doing.
+
+Both machines run the whole simulation, rope links and ragdolls included, so those are never sent.
+The friend sends numbered commands and reacts to their own at once. The host answers 40 times a second
+with "after your command N, both players were here". The friend compares that with what they remember
+of command N and corrects the present by part of the difference.
+
+Only the host decides about falls and respawning. Loose props are sent 10 times a second.
 
 ## Physics layers
 
