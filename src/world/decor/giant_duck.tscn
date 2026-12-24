@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0.8235, 0.2471, 1)
+roughness = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 3
+height = 6
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0
+bottom_radius = 1
+height = 1.8
+radial_segments = 24
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 1.8
+height = 3.6
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(1, 0.5412, 0.2392, 1)
+roughness = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+radius = 0.9
+height = 1.8
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+radius = 0.42
+height = 0.84
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.08627, 0.08627, 0.1137, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_10"]
+radius = 0.22
+height = 0.44
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_9")
+
+[sub_resource type="SphereMesh" id="SphereMesh_11"]
+radius = 0.42
+height = 0.84
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_7")
+
+[sub_resource type="SphereMesh" id="SphereMesh_12"]
+radius = 0.22
+height = 0.44
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_9")
+
+[node name="GiantDuck" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+scale = Vector3(1, 0.8, 1.3)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Tail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.3, 3.5)
+rotation_degrees = Vector3(35, 0, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.3, -1.9)
+mesh = SubResource("SphereMesh_4")
+
+[node name="Beak" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3, -3.7)
+scale = Vector3(1.1, 0.4, 1)
+mesh = SubResource("SphereMesh_6")
+
+[node name="LeftEye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.8, 3.9, -3.2)
+mesh = SubResource("SphereMesh_8")
+
+[node name="Pupil" type="MeshInstance3D" parent="LeftEye"]
+position = Vector3(0, 0, -0.28)
+mesh = SubResource("SphereMesh_10")
+
+[node name="RightEye" type="MeshInstance3D" parent="."]
+position = Vector3(0.8, 3.9, -3.2)
+mesh = SubResource("SphereMesh_11")
+
+[node name="Pupil" type="MeshInstance3D" parent="RightEye"]
+position = Vector3(0, 0, -0.28)
+mesh = SubResource("SphereMesh_12")

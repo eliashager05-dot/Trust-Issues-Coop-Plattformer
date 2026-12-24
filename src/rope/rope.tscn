@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/rope/rope.gd" id="1_rope"]
+[ext_resource type="Script" path="res://src/rope/rope_visual.gd" id="2_rope_visual"]
+[ext_resource type="Shader" path="res://shaders/rope.gdshader" id="3_rope"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("3_rope")
+
+[node name="Rope" type="Node3D"]
+script = ExtResource("1_rope")
+
+[node name="RopeVisual" type="MeshInstance3D" parent="."]
+script = ExtResource("2_rope_visual")
+material = SubResource("ShaderMaterial_1")

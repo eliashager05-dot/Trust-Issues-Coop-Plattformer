@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 1.6
+height = 3.2
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 1.2
+height = 2.4
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 1.1
+height = 2.2
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+radius = 1.1
+height = 2.2
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+radius = 0.7
+height = 1.4
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+radius = 0.7
+height = 1.4
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_1")
+
+[node name="Cloud" type="Node3D"]
+
+[node name="Puff1" type="MeshInstance3D" parent="."]
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("SphereMesh_2")
+cast_shadow = 0
+
+[node name="Puff2" type="MeshInstance3D" parent="."]
+position = Vector3(1.7, -0.2, 0.2)
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("SphereMesh_3")
+cast_shadow = 0
+
+[node name="Puff3" type="MeshInstance3D" parent="."]
+position = Vector3(-1.8, -0.3, 0)
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("SphereMesh_4")
+cast_shadow = 0
+
+[node name="Puff4" type="MeshInstance3D" parent="."]
+position = Vector3(0.6, 0.7, -0.3)
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("SphereMesh_5")
+cast_shadow = 0
+
+[node name="Puff5" type="MeshInstance3D" parent="."]
+position = Vector3(-3, -0.6, 0.2)
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("SphereMesh_6")
+cast_shadow = 0
+
+[node name="Puff6" type="MeshInstance3D" parent="."]
+position = Vector3(2.9, -0.6, 0)
+scale = Vector3(1, 0.75, 1)
+mesh = SubResource("SphereMesh_7")
+cast_shadow = 0
