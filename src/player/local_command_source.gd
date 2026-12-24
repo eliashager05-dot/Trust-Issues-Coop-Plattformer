@@ -36,6 +36,7 @@ func next_command() -> PlayerCommand:
 	command.move = Vector3(stick.x, 0.0, stick.y).rotated(Vector3.UP, camera.yaw)
 	command.jump_pressed = Input.is_action_just_pressed(_action("jump"))
 	command.jump_held = Input.is_action_pressed(_action("jump"))
+	command.pull_held = Input.is_action_pressed(_action("pull"))
 	return command
 
 

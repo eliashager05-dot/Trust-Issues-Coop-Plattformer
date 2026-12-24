@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/audio/rope_sounds.gd" id="1_rope_sounds"]
+
+[node name="RopeSounds" type="Node"]
+script = ExtResource("1_rope_sounds")
+
+[node name="Creak" type="AudioStreamPlayer" parent="."]
+
+[node name="Snap" type="AudioStreamPlayer" parent="."]
+
+[node name="Ratchet" type="AudioStreamPlayer" parent="."]

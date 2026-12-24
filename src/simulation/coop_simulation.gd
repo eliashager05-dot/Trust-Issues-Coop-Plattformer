@@ -16,6 +16,8 @@ func setup(new_players: Array[Player], new_sources: Array[CommandSource], new_ro
 	sources = new_sources
 	rope = new_rope
 	rope.attach(players[0], players[1])
+	for player in players:
+		rope.snapped_tight.connect(player.take_yank)
 
 
 func _physics_process(delta: float) -> void:

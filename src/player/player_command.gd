@@ -11,3 +11,5 @@ var move := Vector3.ZERO
 var jump_pressed := false
 ## True for as long as the jump button is down.
 var jump_held := false
+## True for as long as the player hauls in the rope and braces.
+var pull_held := false

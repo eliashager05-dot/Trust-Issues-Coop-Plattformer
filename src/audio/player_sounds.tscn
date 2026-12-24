@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/audio/player_sounds.gd" id="1_player_sounds"]
+[ext_resource type="AudioStream" path="res://assets/audio/whistle.wav" id="2_whistle"]
+
+[node name="PlayerSounds" type="Node3D"]
+script = ExtResource("1_player_sounds")
+
+[node name="Body" type="AudioStreamPlayer" parent="."]
+
+[node name="Impact" type="AudioStreamPlayer" parent="."]
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+
+[node name="Feet" type="AudioStreamPlayer" parent="."]
+
+[node name="Whistle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_whistle")
