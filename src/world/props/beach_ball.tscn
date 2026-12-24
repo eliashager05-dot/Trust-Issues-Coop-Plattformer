@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/prop.gd" id="1_prop"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+bounce = 0.75
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.6
+height = 1.2
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(1, 0.3098, 0.4745, 1)
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="TorusMesh_6"]
+inner_radius = 0.52
+outer_radius = 0.615
+material = SubResource("StandardMaterial3D_5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.3569, 0.7529, 1, 1)
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="TorusMesh_8"]
+inner_radius = 0.52
+outer_radius = 0.615
+material = SubResource("StandardMaterial3D_7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(1, 0.8235, 0.2471, 1)
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="TorusMesh_10"]
+inner_radius = 0.52
+outer_radius = 0.615
+material = SubResource("StandardMaterial3D_9")
+
+[node name="BeachBall" type="RigidBody3D"]
+collision_layer = 8
+collision_mask = 15
+mass = 0.6
+physics_material_override = SubResource("PhysicsMaterial_1")
+script = ExtResource("1_prop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_2")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_4")
+
+[node name="Stripe1" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("TorusMesh_6")
+
+[node name="Stripe2" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(150, 0, 60)
+mesh = SubResource("TorusMesh_8")
+
+[node name="Stripe3" type="MeshInstance3D" parent="."]
+rotation_degrees = Vector3(210, 0, 120)
+mesh = SubResource("TorusMesh_10")

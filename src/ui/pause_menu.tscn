@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/pause_menu.gd" id="1_pause_menu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 40
+font_color = Color(1, 1, 1, 1)
+outline_size = 10
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_pause_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.102, 0.07059, 0.1882, 0.6902)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="Buttons" type="VBoxContainer" parent="Center"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Buttons"]
+text = "Taking a break
+from each other"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_1")
+
+[node name="Resume" type="Button" parent="Center/Buttons"]
+custom_minimum_size = Vector2(320, 56)
+text = "Try again, nicely"
+theme_override_font_sizes/font_size = 24
+unique_name_in_owner = true
+
+[node name="Restart" type="Button" parent="Center/Buttons"]
+custom_minimum_size = Vector2(320, 56)
+text = "Restart level"
+theme_override_font_sizes/font_size = 24
+unique_name_in_owner = true
+
+[node name="Quit" type="Button" parent="Center/Buttons"]
+custom_minimum_size = Vector2(320, 56)
+text = "Quit"
+theme_override_font_sizes/font_size = 24
+unique_name_in_owner = true

@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://levels/playground.tscn" id="2_playground"]
+[ext_resource type="Script" path="res://src/simulation/coop_simulation.gd" id="3_coop_simulation"]
+[ext_resource type="Script" path="res://src/player/local_command_source.gd" id="4_local_command_source"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://src/player/visuals/blame_visual.tscn" id="6_blame_visual"]
+[ext_resource type="PackedScene" path="res://src/player/visuals/excuse_visual.tscn" id="7_excuse_visual"]
+[ext_resource type="PackedScene" path="res://src/rope/rope.tscn" id="8_rope"]
+[ext_resource type="PackedScene" path="res://src/camera/orbit_camera.tscn" id="9_orbit_camera"]
+[ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/pause_menu.tscn" id="11_pause_menu"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_game")
+level_scene = ExtResource("2_playground")
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Blame" parent="Players" instance=ExtResource("5_player")]
+display_name = "Blame"
+
+[node name="Visual" parent="Players/Blame" instance=ExtResource("6_blame_visual")]
+
+[node name="Excuse" parent="Players" instance=ExtResource("5_player")]
+display_name = "Excuse"
+
+[node name="Visual" parent="Players/Excuse" instance=ExtResource("7_excuse_visual")]
+
+[node name="Rope" parent="." instance=ExtResource("8_rope")]
+
+[node name="CoopSimulation" type="Node" parent="."]
+script = ExtResource("3_coop_simulation")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Views" type="HBoxContainer" parent="Screen"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme_override_constants/separation = 0
+
+[node name="Left" type="SubViewportContainer" parent="Screen/Views"]
+size_flags_horizontal = 3
+stretch = true
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="Screen/Views/Left"]
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+positional_shadow_atlas_size = 0
+
+[node name="OrbitCamera" parent="Screen/Views/Left/SubViewport" instance=ExtResource("9_orbit_camera")]
+
+[node name="Right" type="SubViewportContainer" parent="Screen/Views"]
+size_flags_horizontal = 3
+stretch = true
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="Screen/Views/Right"]
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+positional_shadow_atlas_size = 0
+
+[node name="OrbitCamera" parent="Screen/Views/Right/SubViewport" instance=ExtResource("9_orbit_camera")]
+
+[node name="Input" type="Node" parent="."]
+
+[node name="PlayerOne" type="Node" parent="Input" node_paths=PackedStringArray("camera")]
+script = ExtResource("4_local_command_source")
+action_prefix = "p1"
+camera = NodePath("../../Screen/Views/Left/SubViewport/OrbitCamera")
+use_mouse_look = true
+
+[node name="PlayerTwo" type="Node" parent="Input" node_paths=PackedStringArray("camera")]
+script = ExtResource("4_local_command_source")
+action_prefix = "p2"
+camera = NodePath("../../Screen/Views/Right/SubViewport/OrbitCamera")
+use_mouse_look = false
+
+[node name="Hud" parent="." instance=ExtResource("10_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("11_pause_menu")]

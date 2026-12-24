@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/hud.gd" id="1_hud"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 28
+font_color = Color(1, 0.702, 0.3608, 1)
+outline_size = 7
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font_size = 28
+font_color = Color(0.4863, 0.9098, 0.8863, 1)
+outline_size = 7
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3"]
+font_size = 28
+font_color = Color(1, 1, 1, 1)
+outline_size = 7
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4"]
+font_size = 38
+font_color = Color(1, 0.9451, 0.6588, 1)
+outline_size = 9
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5"]
+font_size = 18
+font_color = Color(1, 1, 1, 1)
+outline_size = 6
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6"]
+font_size = 18
+font_color = Color(1, 1, 1, 1)
+outline_size = 6
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Divider" type="ColorRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -2
+offset_top = 0
+offset_right = 2
+offset_bottom = 0
+color = Color(0.1686, 0.1294, 0.251, 1)
+mouse_filter = 2
+
+[node name="NameBlame" type="Label" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 24
+offset_top = 16
+offset_right = 300
+offset_bottom = 60
+text = "Blame"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="NameExcuse" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = 24
+offset_top = 16
+offset_right = 300
+offset_bottom = 60
+text = "Excuse"
+label_settings = SubResource("LabelSettings_2")
+
+[node name="Falls" type="Label" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -224
+offset_top = 16
+offset_right = -24
+offset_bottom = 60
+text = "Falls: 0"
+horizontal_alignment = 2
+label_settings = SubResource("LabelSettings_3")
+
+[node name="Message" type="Label" parent="."]
+anchor_left = 0
+anchor_top = 0.16
+anchor_right = 1
+anchor_bottom = 0.16
+offset_left = 40
+offset_top = 0
+offset_right = -40
+offset_bottom = 110
+horizontal_alignment = 1
+autowrap_mode = 2
+label_settings = SubResource("LabelSettings_4")
+
+[node name="Help" type="Control" parent="."]
+layout_mode = 3
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -92
+offset_right = 0
+offset_bottom = -16
+mouse_filter = 2
+
+[node name="Blame" type="Label" parent="Help"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 24
+offset_top = 0
+offset_right = -24
+offset_bottom = 0
+vertical_alignment = 2
+autowrap_mode = 2
+text = "WASD move   Space jump   Mouse look
+Second gamepad works too"
+label_settings = SubResource("LabelSettings_5")
+
+[node name="Excuse" type="Label" parent="Help"]
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 24
+offset_top = 0
+offset_right = -24
+offset_bottom = 0
+vertical_alignment = 2
+autowrap_mode = 2
+text = "Arrows move   Right Shift or Enter jump   J L I K look
+First gamepad: sticks and A     R respawn   F1 hide help   Esc pause"
+label_settings = SubResource("LabelSettings_6")

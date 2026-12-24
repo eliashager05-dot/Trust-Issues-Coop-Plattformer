@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/prop.gd" id="1_prop"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.8784, 0.6431, 0.3451, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.94, 0.94, 0.94)
+material = SubResource("StandardMaterial3D_2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.5608, 0.3529, 0.1686, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(1, 0.14, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.14, 1, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.14, 0.14, 1)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(1, 0.14, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.14, 1, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.14, 0.14, 1)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(1, 0.14, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.14, 1, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.14, 0.14, 1)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(1, 0.14, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.14, 1, 0.14)
+material = SubResource("StandardMaterial3D_4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.14, 0.14, 1)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="Crate" type="RigidBody3D"]
+collision_layer = 8
+collision_mask = 15
+mass = 4
+script = ExtResource("1_prop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Box" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+
+[node name="Edge1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.43, -0.43)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Edge2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 0, -0.43)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Edge3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, -0.43, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Edge4" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.43, 0.43)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Edge5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 0, 0.43)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Edge6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 0.43, 0)
+mesh = SubResource("BoxMesh_10")
+
+[node name="Edge7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.43, -0.43)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Edge8" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, 0, -0.43)
+mesh = SubResource("BoxMesh_12")
+
+[node name="Edge9" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, -0.43, 0)
+mesh = SubResource("BoxMesh_13")
+
+[node name="Edge10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.43, 0.43)
+mesh = SubResource("BoxMesh_14")
+
+[node name="Edge11" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, 0, 0.43)
+mesh = SubResource("BoxMesh_15")
+
+[node name="Edge12" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, 0.43, 0)
+mesh = SubResource("BoxMesh_16")

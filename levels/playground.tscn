@@ -1,0 +1,409 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://src/world/goal.gd" id="2_goal"]
+[ext_resource type="PackedScene" path="res://src/world/block.tscn" id="3_block"]
+[ext_resource type="PackedScene" path="res://src/world/props/crate.tscn" id="4_crate"]
+[ext_resource type="PackedScene" path="res://src/world/props/beach_ball.tscn" id="5_beach_ball"]
+[ext_resource type="PackedScene" path="res://src/world/decor/sign.tscn" id="6_sign"]
+[ext_resource type="PackedScene" path="res://src/world/decor/tree.tscn" id="7_tree"]
+[ext_resource type="PackedScene" path="res://src/world/decor/mushroom.tscn" id="8_mushroom"]
+[ext_resource type="PackedScene" path="res://src/world/decor/giant_duck.tscn" id="9_giant_duck"]
+[ext_resource type="PackedScene" path="res://src/world/decor/cloud.tscn" id="10_cloud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.2471, 0.6549, 1, 1)
+sky_horizon_color = Color(0.8039, 0.9333, 1, 1)
+ground_bottom_color = Color(0.5608, 0.8157, 1, 1)
+ground_horizon_color = Color(0.8039, 0.9333, 1, 1)
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_3"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.25
+adjustment_enabled = true
+adjustment_saturation = 1.2
+fog_enabled = true
+fog_light_color = Color(0.8039, 0.9333, 1, 1)
+fog_density = 0.0015
+fog_sky_affect = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(5, 3, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(1, 0.3098, 0.4745, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+top_radius = 0.2
+bottom_radius = 0.25
+height = 4
+radial_segments = 24
+material = SubResource("StandardMaterial3D_5")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+top_radius = 0.2
+bottom_radius = 0.25
+height = 4
+radial_segments = 24
+material = SubResource("StandardMaterial3D_5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(5.8, 1, 0.15)
+material = SubResource("StandardMaterial3D_8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(0.3569, 0.2275, 0.549, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(3, 0.5, 1)
+material = SubResource("StandardMaterial3D_10")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+albedo_color = Color(0.4275, 0.2863, 0.6392, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(3, 0.9, 0.3)
+material = SubResource("StandardMaterial3D_12")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_14"]
+radius = 0.22
+height = 1.1
+material = SubResource("StandardMaterial3D_12")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_15"]
+radius = 0.22
+height = 1.1
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Playground" type="Node3D" node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("1_level")
+spawn_points = [NodePath("SpawnBlame"), NodePath("SpawnExcuse")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, 35, 0)
+light_color = Color(1, 0.9451, 0.8392, 1)
+light_energy = 1.0
+shadow_enabled = true
+directional_shadow_max_distance = 70
+
+[node name="SpawnBlame" type="Marker3D" parent="."]
+position = Vector3(-1.2, 0.1, 2)
+
+[node name="SpawnExcuse" type="Marker3D" parent="."]
+position = Vector3(1.2, 0.1, 2)
+
+[node name="Blocks" type="Node3D" parent="."]
+
+[node name="Start" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(0, 0, 0)
+size = Vector3(12, 3, 10)
+top_color = Color(0.4824, 0.8275, 0.5373, 1)
+side_color = Color(0.7098, 0.4706, 0.2902, 1)
+
+[node name="StepOne" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(-1, 0.6, -8)
+size = Vector3(2.6, 1, 2.6)
+top_color = Color(1, 0.8784, 0.4, 1)
+side_color = Color(0.7529, 0.5412, 0.2431, 1)
+
+[node name="StepTwo" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(1, 1.3, -11.6)
+size = Vector3(2.6, 1, 2.6)
+top_color = Color(1, 0.702, 0.3608, 1)
+side_color = Color(0.6588, 0.3647, 0.2314, 1)
+
+[node name="Warehouse" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(0, 1.5, -19)
+size = Vector3(10, 3, 8)
+top_color = Color(1, 0.5608, 0.6706, 1)
+side_color = Color(0.549, 0.2902, 0.4196, 1)
+
+[node name="Beam" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(0, 1.5, -27)
+size = Vector3(0.8, 0.6, 8)
+top_color = Color(1, 0.8784, 0.4, 1)
+side_color = Color(0.7529, 0.5412, 0.2431, 1)
+
+[node name="WallFoot" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(0, 1.5, -33.5)
+size = Vector3(8, 2, 5)
+top_color = Color(0.4863, 0.7765, 0.9961, 1)
+side_color = Color(0.2902, 0.4353, 0.6471, 1)
+
+[node name="Wall" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(0, 4.1, -40)
+size = Vector3(8, 6, 8)
+top_color = Color(0.4863, 0.7765, 0.9961, 1)
+side_color = Color(0.2902, 0.4353, 0.6471, 1)
+
+[node name="PostOne" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(-1.2, 4.1, -47.4)
+size = Vector3(2.2, 5, 2.2)
+top_color = Color(1, 0.702, 0.3608, 1)
+side_color = Color(0.6588, 0.3647, 0.2314, 1)
+
+[node name="PostTwo" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(1, 4.6, -51.6)
+size = Vector3(2.2, 5, 2.2)
+top_color = Color(1, 0.702, 0.3608, 1)
+side_color = Color(0.6588, 0.3647, 0.2314, 1)
+
+[node name="Finish" parent="Blocks" instance=ExtResource("3_block")]
+position = Vector3(0, 4.6, -58.5)
+size = Vector3(10, 3, 8)
+top_color = Color(0.4824, 0.8275, 0.5373, 1)
+side_color = Color(0.7098, 0.4706, 0.2902, 1)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Crate1" parent="Props" instance=ExtResource("4_crate")]
+position = Vector3(-2.5, 2.05, -18)
+
+[node name="Crate2" parent="Props" instance=ExtResource("4_crate")]
+position = Vector3(-1.4, 2.05, -18.2)
+
+[node name="Crate3" parent="Props" instance=ExtResource("4_crate")]
+position = Vector3(-2, 3.1, -18.1)
+
+[node name="Crate4" parent="Props" instance=ExtResource("4_crate")]
+position = Vector3(3, 2.05, -20.5)
+
+[node name="Crate5" parent="Props" instance=ExtResource("4_crate")]
+position = Vector3(1, 2.05, -21)
+
+[node name="BeachBall" parent="Props" instance=ExtResource("5_beach_ball")]
+position = Vector3(3.5, 0.7, -1.5)
+
+[node name="Goal" type="Area3D" parent="."]
+position = Vector3(0, 4.6, -59)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("2_goal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Goal"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("BoxShape3D_4")
+
+[node name="PillarLeft" type="MeshInstance3D" parent="Goal"]
+position = Vector3(-2.7, 2, 0)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="PillarRight" type="MeshInstance3D" parent="Goal"]
+position = Vector3(2.7, 2, 0)
+mesh = SubResource("CylinderMesh_7")
+
+[node name="Banner" type="MeshInstance3D" parent="Goal"]
+position = Vector3(0, 3.9, 0)
+mesh = SubResource("BoxMesh_9")
+
+[node name="BannerText" type="Label3D" parent="Goal"]
+position = Vector3(0, 3.9, 0.09)
+text = "SOMEHOW, TOGETHER"
+font_size = 96
+pixel_size = 0.0042
+modulate = Color(0.3569, 0.2275, 0.549, 1)
+outline_size = 0
+
+[node name="Couch" type="Node3D" parent="."]
+position = Vector3(0, 4.6, -61)
+
+[node name="Seat" type="MeshInstance3D" parent="Couch"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Back" type="MeshInstance3D" parent="Couch"]
+position = Vector3(0, 0.95, -0.4)
+mesh = SubResource("BoxMesh_13")
+
+[node name="ArmrestLeft" type="MeshInstance3D" parent="Couch"]
+position = Vector3(-1.55, 0.65, 0.05)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CapsuleMesh_14")
+
+[node name="ArmrestRight" type="MeshInstance3D" parent="Couch"]
+position = Vector3(1.55, 0.65, 0.05)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CapsuleMesh_15")
+
+[node name="Signs" type="Node3D" parent="."]
+
+[node name="SignWelcome" parent="Signs" instance=ExtResource("6_sign")]
+position = Vector3(-3.6, 0, -1.5)
+rotation_degrees = Vector3(0, 20, 0)
+text = "TRUST ISSUES
+please hold hands"
+
+[node name="SignSteps" parent="Signs" instance=ExtResource("6_sign")]
+position = Vector3(2.6, 0, -3.8)
+rotation_degrees = Vector3(0, -12, 0)
+text = "Jump together.
+Or explain yourself."
+
+[node name="SignBeam" parent="Signs" instance=ExtResource("6_sign")]
+position = Vector3(-3, 1.5, -22)
+rotation_degrees = Vector3(0, 12, 0)
+text = "Single file!
+No shoving. (Shoving.)"
+
+[node name="SignWall" parent="Signs" instance=ExtResource("6_sign")]
+position = Vector3(-2.9, 1.5, -34.8)
+rotation_degrees = Vector3(0, 14, 0)
+text = "Too high?
+Use your friend."
+
+[node name="SignPosts" parent="Signs" instance=ExtResource("6_sign")]
+position = Vector3(2.8, 4.1, -42.8)
+rotation_degrees = Vector3(0, -14, 0)
+text = "TRUST FALL
+do not"
+
+[node name="SignCouch" parent="Signs" instance=ExtResource("6_sign")]
+position = Vector3(3.6, 4.6, -60)
+rotation_degrees = Vector3(0, -20, 0)
+text = "Rope counselling
+first session free"
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Tree1" parent="Decor" instance=ExtResource("7_tree")]
+position = Vector3(-4.8, 0, 3)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="Tree2" parent="Decor" instance=ExtResource("7_tree")]
+position = Vector3(4.9, 0, 3.8)
+rotation_degrees = Vector3(0, 160, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Tree3" parent="Decor" instance=ExtResource("7_tree")]
+position = Vector3(-4.2, 1.5, -16.5)
+rotation_degrees = Vector3(0, 220, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Tree4" parent="Decor" instance=ExtResource("7_tree")]
+position = Vector3(-3.4, 4.1, -42.5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Tree5" parent="Decor" instance=ExtResource("7_tree")]
+position = Vector3(-4, 4.6, -60.5)
+rotation_degrees = Vector3(0, 190, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Mushroom1" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(-5.2, 0, -3.5)
+
+[node name="Mushroom2" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(5.2, 0, -0.5)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Mushroom3" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(4.4, 1.5, -16)
+
+[node name="Mushroom4" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(3.4, 1.5, -35.4)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Mushroom5" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(-3.4, 1.5, -31.6)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Mushroom6" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(3.2, 4.1, -37)
+
+[node name="Mushroom7" parent="Decor" instance=ExtResource("8_mushroom")]
+position = Vector3(4.2, 4.6, -55.5)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="Duck" parent="Decor" instance=ExtResource("9_giant_duck")]
+position = Vector3(17, -1, -30)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="DistantDuck" parent="Decor" instance=ExtResource("9_giant_duck")]
+position = Vector3(-38, 6, -75)
+rotation_degrees = Vector3(0, -150, 0)
+scale = Vector3(1.6, 1.6, 1.6)
+
+[node name="Cloud1" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(-14, -3, -6)
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="Cloud2" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(13, -5, -14)
+rotation_degrees = Vector3(0, 37, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Cloud3" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(-12, 3, -26)
+rotation_degrees = Vector3(0, 74, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Cloud4" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(-16, -4, -42)
+rotation_degrees = Vector3(0, 111, 0)
+scale = Vector3(2, 2, 2)
+
+[node name="Cloud5" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(14, 1, -50)
+rotation_degrees = Vector3(0, 148, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Cloud6" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(-11, 10, -62)
+rotation_degrees = Vector3(0, 185, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Cloud7" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(0, -9, -28)
+rotation_degrees = Vector3(0, 222, 0)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="Cloud8" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(22, 12, -70)
+rotation_degrees = Vector3(0, 259, 0)
+scale = Vector3(2.5, 2.5, 2.5)
+
+[node name="Cloud9" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(-26, 14, -40)
+rotation_degrees = Vector3(0, 296, 0)
+scale = Vector3(2.4, 2.4, 2.4)
+
+[node name="Cloud10" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(3, -8, -52)
+rotation_degrees = Vector3(0, 333, 0)
+scale = Vector3(2, 2, 2)
+
+[node name="Cloud11" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(-20, 9, 8)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Cloud12" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(18, 8, 6)
+rotation_degrees = Vector3(0, 47, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Cloud13" parent="Decor" instance=ExtResource("10_cloud")]
+position = Vector3(0, 15, -95)
+rotation_degrees = Vector3(0, 84, 0)
+scale = Vector3(3.5, 3.5, 3.5)
