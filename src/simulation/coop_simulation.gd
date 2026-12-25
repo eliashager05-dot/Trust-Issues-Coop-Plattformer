@@ -16,6 +16,8 @@ var last_commands: Array[PlayerCommand] = [PlayerCommand.new(), PlayerCommand.ne
 ## Player whose commands get rounded the way sending them does, or -1.
 var quantize_index := -1
 var falls := 0
+## Optional. Tests can run without one.
+var level: Level
 
 var _tick := 0
 
@@ -32,6 +34,8 @@ func setup(new_players: Array[Player], new_sources: Array[CommandSource], new_ro
 func _physics_process(delta: float) -> void:
 	if rope == null:
 		return
+	if level:
+		level.advance(delta)
 	for i in players.size():
 		var command := sources[i].next_command()
 		if i == quantize_index:
@@ -41,6 +45,8 @@ func _physics_process(delta: float) -> void:
 	rope.apply_tension(delta)
 	for player in players:
 		player.move()
+	if level:
+		level.react(players)
 	ticked.emit(_tick)
 	_tick += 1
 

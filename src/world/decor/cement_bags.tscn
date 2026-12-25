@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.851, 0.8039, 0.7216, 1)
+roughness = 0.7
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.4
+height = 0.8
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.8039, 0.749, 0.651, 1)
+roughness = 0.7
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.4
+height = 0.8
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_3")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.2
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+radius = 0.1
+height = 0.2
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_5")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.08627, 0.08627, 0.1137, 1)
+roughness = 0.1
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+radius = 0.052
+height = 0.104
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_7")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+radius = 0.08
+height = 0.16
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_5")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_10"]
+radius = 0.042
+height = 0.084
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_7")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(1, 0.3098, 0.4745, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_12"]
+radius = 0.05
+height = 0.2
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_11")
+
+
+[node name="CementBags" type="Node3D"]
+
+[node name="Bag" type="MeshInstance3D" parent="."]
+position = Vector3(-0.36, 0.14, 0)
+rotation_degrees = Vector3(0, 6, 0)
+scale = Vector3(0.92, 0.36, 1.2)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Bag2" type="MeshInstance3D" parent="."]
+position = Vector3(0.36, 0.14, 0.02)
+rotation_degrees = Vector3(0, -8, 0)
+scale = Vector3(0.92, 0.36, 1.2)
+mesh = SubResource("SphereMesh_4")
+
+[node name="Bag3" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.38, 0)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(0.92, 0.36, 1.2)
+mesh = SubResource("SphereMesh_2")
+
+[node name="Bag4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.05, 0.58, 0)
+rotation_degrees = Vector3(0, -14, 0)
+scale = Vector3(0.92, 0.36, 1.2)
+mesh = SubResource("SphereMesh_4")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.12, 0.62, 0.38)
+mesh = SubResource("SphereMesh_6")
+
+[node name="Pupil" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, 0.6, 0.448)
+mesh = SubResource("SphereMesh_8")
+
+[node name="Eye2" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.62, 0.38)
+mesh = SubResource("SphereMesh_9")
+
+[node name="Pupil2" type="MeshInstance3D" parent="."]
+position = Vector3(0.136, 0.604, 0.4344)
+mesh = SubResource("SphereMesh_10")
+
+[node name="Tongue" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.44, 0.5)
+rotation_degrees = Vector3(25, 0, 0)
+mesh = SubResource("CapsuleMesh_12")

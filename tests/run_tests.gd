@@ -427,6 +427,84 @@ func test_ragdoll_follows_player() -> void:
 	game.free()
 
 
+func test_checkpoints_ducks_and_fall_height() -> void:
+	var game: Game = GAME.instantiate()
+	add_child(game)
+	for i in 10:
+		await get_tree().physics_frame
+	var level := game.level
+	var flag := level.checkpoints[1]
+	game.simulation.teleport(flag.get_spawn_transforms())
+	for i in 60:
+		await get_tree().physics_frame
+	_check_true("touching a flag activates it", level.active_checkpoint == 1)
+	# Far below this flag, but still above the bottom of the whole level.
+	var below := flag.global_position + Vector3(0, -level.fall_depth - 0.5, 20)
+	game.players[0].teleport(Transform3D(Basis.IDENTITY, below))
+	for i in 40:
+		await get_tree().physics_frame
+	_check_true("falling below the flag counts", game.falls == 1)
+	_check_less("and leads back to it", game.players[0].global_position.distance_to(
+		flag.get_spawn_transforms()[0].origin), 0.6)
+	game.simulation.teleport(level.checkpoints[0].get_spawn_transforms())
+	for i in 60:
+		await get_tree().physics_frame
+	_check_true("an earlier flag changes nothing", level.active_checkpoint == 1)
+	# Without a flag, the lowest duck is not below the fall height.
+	level.reset_progress()
+	for duck in level.ducks:
+		game.players[0].teleport(duck.global_transform)
+		for i in 3:
+			await get_tree().physics_frame
+	_check_true("all ducks can be collected", level.get_found_ducks() == level.ducks.size())
+	level._activate_checkpoint(0)
+	level.reset_progress()
+	_check_true("starting over forgets everything",
+		level.active_checkpoint == -1 and level.get_found_ducks() == 0)
+	game.free()
+
+
+func test_swatter_and_bounce_pad() -> void:
+	var world := TestWorld.new()
+	add_child(world)
+	var level := Level.new()
+	var bar := Swatter.new()
+	bar.kind = Swatter.Kind.SPINNING_BAR
+	bar.length = 3.0
+	bar.radius = 0.2
+	bar.position = Vector3(0, 0.45, 0)
+	level.add_child(bar)
+	world.add_child(level)
+	world.add_block(Vector3.ZERO, Vector3(20, 1, 20))
+	world.start(Vector3(2, 0.1, 0.5), Vector3(5, 0.1, 0))
+	world.simulation.level = level
+	await world.seconds(3.0)
+	var hits := [0]
+	level.whacked.connect(func(_player: Player) -> void: hits[0] += 1)
+	world.simulation.teleport([
+		Transform3D(Basis.IDENTITY, Vector3(2, 0.1, 0.5)),
+		Transform3D(Basis.IDENTITY, Vector3(5, 0.1, 0)),
+	])
+	await world.seconds(3.0)
+	_check_true("a spinning bar hits who stands in its way", hits[0] >= 1)
+	_check_true("and nobody else", world.b.state == Player.State.NORMAL)
+	var pad: BouncePad = BouncePad.new()
+	pad.size = Vector3(3, 1, 3)
+	pad.position = Vector3(-6, 1, -6)
+	pad.collision_mask = 0
+	level.add_child(pad)
+	world.simulation.teleport([
+		Transform3D(Basis.IDENTITY, Vector3(-6, 1.5, -6)),
+		Transform3D(Basis.IDENTITY, Vector3(-6, 0.1, -3)),
+	])
+	var top := 0.0
+	for i in 120:
+		await world.seconds(1.0 / 120.0)
+		top = maxf(top, world.a.global_position.y)
+	_check_greater("a bounce pad throws high", top, 4.5)
+	_finish(world)
+
+
 func test_keyboard_controls() -> void:
 	var game: Game = GAME.instantiate()
 	add_child(game)

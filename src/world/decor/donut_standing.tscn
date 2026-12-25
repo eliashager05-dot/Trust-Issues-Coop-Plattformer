@@ -1,0 +1,259 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.8784, 0.6431, 0.3686, 1)
+roughness = 0.7
+
+
+[sub_resource type="TorusMesh" id="TorusMesh_2"]
+inner_radius = 1.5
+outer_radius = 3
+rings = 24
+ring_segments = 12
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.3569, 0.7216, 0.9608, 1)
+roughness = 0.35
+
+
+[sub_resource type="TorusMesh" id="TorusMesh_4"]
+inner_radius = 1.56
+outer_radius = 2.92
+rings = 24
+ring_segments = 12
+material = SubResource("StandardMaterial3D_3")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(1, 0.8235, 0.2471, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6"]
+radius = 0.05
+height = 0.28
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_5")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.3725, 0.8392, 0.7059, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8"]
+radius = 0.05
+height = 0.28
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_7")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_10"]
+radius = 0.05
+height = 0.28
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_9")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.3569, 0.7216, 0.9608, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_12"]
+radius = 0.05
+height = 0.28
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_11")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.2
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_14"]
+radius = 0.34
+height = 0.68
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_13")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15"]
+albedo_color = Color(0.08627, 0.08627, 0.1137, 1)
+roughness = 0.1
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_16"]
+radius = 0.177
+height = 0.354
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_15")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_17"]
+radius = 0.408
+height = 0.816
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_13")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_18"]
+radius = 0.212
+height = 0.424
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_15")
+
+
+[node name="DonutStanding" type="Node3D"]
+
+[node name="Dough" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("TorusMesh_2")
+
+[node name="Icing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3, 0.14)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("TorusMesh_4")
+
+[node name="Sprinkle" type="MeshInstance3D" parent="."]
+position = Vector3(1.987, 2.895, 0.7362)
+rotation_degrees = Vector3(0, 0, 68.08)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Sprinkle2" type="MeshInstance3D" parent="."]
+position = Vector3(1.921, 3.423, 0.7239)
+rotation_degrees = Vector3(0, 0, 69.03)
+mesh = SubResource("CapsuleMesh_8")
+
+[node name="Sprinkle3" type="MeshInstance3D" parent="."]
+position = Vector3(1.927, 4.479, 0.7634)
+rotation_degrees = Vector3(0, 0, 131.5)
+mesh = SubResource("CapsuleMesh_10")
+
+[node name="Sprinkle4" type="MeshInstance3D" parent="."]
+position = Vector3(1.575, 4.625, 0.7995)
+rotation_degrees = Vector3(0, 0, 47.56)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Sprinkle5" type="MeshInstance3D" parent="."]
+position = Vector3(0.9442, 4.754, 0.7372)
+rotation_degrees = Vector3(0, 0, 36.85)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Sprinkle6" type="MeshInstance3D" parent="."]
+position = Vector3(0.1402, 5.443, 0.7562)
+rotation_degrees = Vector3(0, 0, 138.7)
+mesh = SubResource("CapsuleMesh_8")
+
+[node name="Sprinkle7" type="MeshInstance3D" parent="."]
+position = Vector3(-0.4124, 5.005, 0.7619)
+rotation_degrees = Vector3(0, 0, 53.26)
+mesh = SubResource("CapsuleMesh_10")
+
+[node name="Sprinkle8" type="MeshInstance3D" parent="."]
+position = Vector3(-1.046, 5.145, 0.7782)
+rotation_degrees = Vector3(0, 0, 146.9)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Sprinkle9" type="MeshInstance3D" parent="."]
+position = Vector3(-1.406, 4.393, 0.7308)
+rotation_degrees = Vector3(0, 0, 104.1)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Sprinkle10" type="MeshInstance3D" parent="."]
+position = Vector3(-1.928, 4.148, 0.8)
+rotation_degrees = Vector3(0, 0, 30.56)
+mesh = SubResource("CapsuleMesh_8")
+
+[node name="Sprinkle11" type="MeshInstance3D" parent="."]
+position = Vector3(-1.898, 3.568, 0.7317)
+rotation_degrees = Vector3(0, 0, 160.6)
+mesh = SubResource("CapsuleMesh_10")
+
+[node name="Sprinkle12" type="MeshInstance3D" parent="."]
+position = Vector3(-2.264, 2.834, 0.7991)
+rotation_degrees = Vector3(0, 0, 51.61)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Sprinkle13" type="MeshInstance3D" parent="."]
+position = Vector3(-2.133, 2.179, 0.7979)
+rotation_degrees = Vector3(0, 0, 151.7)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Sprinkle14" type="MeshInstance3D" parent="."]
+position = Vector3(-1.8, 1.658, 0.8)
+rotation_degrees = Vector3(0, 0, 71.15)
+mesh = SubResource("CapsuleMesh_8")
+
+[node name="Sprinkle15" type="MeshInstance3D" parent="."]
+position = Vector3(-1.405, 1.312, 0.7981)
+rotation_degrees = Vector3(0, 0, 27.73)
+mesh = SubResource("CapsuleMesh_10")
+
+[node name="Sprinkle16" type="MeshInstance3D" parent="."]
+position = Vector3(-1.098, 0.8244, 0.7604)
+rotation_degrees = Vector3(0, 0, 7.432)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Sprinkle17" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5368, 0.7434, 0.7935)
+rotation_degrees = Vector3(0, 0, 48.2)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Sprinkle18" type="MeshInstance3D" parent="."]
+position = Vector3(0.3314, 0.803, 0.7997)
+rotation_degrees = Vector3(0, 0, 58.93)
+mesh = SubResource("CapsuleMesh_8")
+
+[node name="Sprinkle19" type="MeshInstance3D" parent="."]
+position = Vector3(1.032, 1.231, 0.7625)
+rotation_degrees = Vector3(0, 0, 70.95)
+mesh = SubResource("CapsuleMesh_10")
+
+[node name="Sprinkle20" type="MeshInstance3D" parent="."]
+position = Vector3(1.415, 1.157, 0.7929)
+rotation_degrees = Vector3(0, 0, 47.49)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Sprinkle21" type="MeshInstance3D" parent="."]
+position = Vector3(1.977, 1.647, 0.7753)
+rotation_degrees = Vector3(0, 0, 55.12)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Sprinkle22" type="MeshInstance3D" parent="."]
+position = Vector3(2.402, 2.325, 0.7338)
+rotation_degrees = Vector3(0, 0, 17.36)
+mesh = SubResource("CapsuleMesh_8")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.45, 5.2, 0.72)
+mesh = SubResource("SphereMesh_14")
+
+[node name="Pupil" type="MeshInstance3D" parent="."]
+position = Vector3(-0.45, 5.098, 0.9512)
+mesh = SubResource("SphereMesh_16")
+
+[node name="Eye2" type="MeshInstance3D" parent="."]
+position = Vector3(0.45, 5.2, 0.72)
+mesh = SubResource("SphereMesh_17")
+
+[node name="Pupil2" type="MeshInstance3D" parent="."]
+position = Vector3(0.45, 5.078, 0.9974)
+mesh = SubResource("SphereMesh_18")

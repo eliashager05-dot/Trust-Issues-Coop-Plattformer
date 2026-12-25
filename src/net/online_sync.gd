@@ -24,6 +24,16 @@ const OWN_VELOCITY_BLEND := 0.3
 ## Snapshots in a row that must disagree about a state before it is changed.
 ## Falling over one tick earlier or later than the host is no disagreement.
 const STATE_PATIENCE := 3
+## Late corrections can keep a taut rope bouncing on the friend's screen while the
+## host's players have long come to rest. After this many snapshots in a row with
+## slow players and an error above RESTING_ERROR, everything is put right at once.
+const RESTING_PATIENCE := 12
+const RESTING_ERROR := 0.15
+const RESTING_SPEED := 1.5
+## The same goes for an error that stays this large for a while at any speed. That
+## happens when one copy of a player holds on to a ledge and the other does not.
+const HOPELESS_ERROR := 0.7
+const ERROR_SMOOTHING := 0.05
 
 ## Largest position error of the latest snapshot, for display and tests.
 var last_error := 0.0
@@ -37,7 +47,10 @@ var _sent: Array[PlayerCommand] = []
 var _memory: Dictionary[int, Array] = {}
 var _disagreements: Array[int] = [0, 0]
 var _life := 0
+var _tick := 0
 var _newest_ack := -1
+var _restless := 0
+var _average_error := 0.0
 var _props: Array[RigidBody3D] = []
 var _respawn: Callable
 
@@ -51,6 +64,7 @@ func setup(simulation: CoopSimulation, props: Array[RigidBody3D], respawn: Calla
 	add_child(_remote)
 	add_child(_echo)
 	simulation.sources[1 - _own_index] = _remote if Net.is_host() else _echo
+	simulation.level.is_authority = Net.is_host()
 	simulation.ticked.connect(_on_ticked)
 	if Net.is_host():
 		Net.commands_received.connect(_remote.receive)
@@ -66,6 +80,7 @@ func announce_respawn() -> void:
 
 
 func _on_ticked(tick: int) -> void:
+	_tick = tick
 	if Net.is_host():
 		if tick % TICKS_PER_SNAPSHOT == 0:
 			Net.send_snapshot(_take_snapshot())
@@ -97,6 +112,8 @@ func _take_snapshot() -> Array:
 		RemoteCommandSource.pack(0, [host_command]),
 		_simulation.players[0].save_state(),
 		_simulation.players[1].save_state(),
+		_simulation.level.save_state(),
+		_simulation.rope.get_taut_points(),
 	]
 
 
@@ -107,6 +124,8 @@ func _on_snapshot(snapshot: Array) -> void:
 	if life < _life or acknowledged < _newest_ack:
 		return
 	_newest_ack = acknowledged
+	var delta := 1.0 / Engine.physics_ticks_per_second
+	_simulation.level.load_state(snapshot[8], _tick - tick, delta)
 	if life > _life:
 		_life = life
 		_memory.clear()
@@ -118,11 +137,50 @@ func _on_snapshot(snapshot: Array) -> void:
 		return
 	_simulation.rope.reel = lerpf(_simulation.rope.reel, snapshot[4], 0.1)
 	last_error = 0.0
+	if _should_be_resting(snapshot, tick) or _average_error > HOPELESS_ERROR:
+		_start_over_from(snapshot)
+		return
+	var has_snapped := false
 	for i in 2:
-		_correct(i, tick, snapshot[6 + i])
+		has_snapped = _correct(i, tick, snapshot[6 + i]) or has_snapped
+	_average_error = lerpf(_average_error, last_error, ERROR_SMOOTHING)
+	if has_snapped:
+		# The old chain may hang around the wrong side of a ledge.
+		_simulation.rope.rebuild(snapshot[9])
 
 
-func _correct(index: int, tick: int, truth: Array) -> void:
+func _should_be_resting(snapshot: Array, tick: int) -> bool:
+	var is_off := false
+	for i in 2:
+		var truth: Array = snapshot[6 + i]
+		if (truth[1] as Vector3).length() > RESTING_SPEED:
+			_restless = 0
+			return false
+		var remembered: Vector3 = _memory[tick][i][0]
+		is_off = is_off or remembered.distance_to(truth[0]) > RESTING_ERROR
+	_restless = _restless + 1 if is_off else 0
+	return _restless >= RESTING_PATIENCE
+
+
+func _start_over_from(snapshot: Array) -> void:
+	_restless = 0
+	_average_error = 0.0
+	_disagreements = [0, 0]
+	# Snapshots about moments before now have nothing left to correct.
+	_memory.clear()
+	for i in 2:
+		var truth: Array = snapshot[6 + i]
+		var player := _simulation.players[i]
+		player.global_position = truth[0]
+		player.velocity = truth[1]
+		if player.state != truth[2]:
+			player.load_state(truth)
+		player.reset_physics_interpolation()
+	_simulation.rope.rebuild(snapshot[9])
+
+
+## Returns true if the player had to be put somewhere else at once.
+func _correct(index: int, tick: int, truth: Array) -> bool:
 	var player := _simulation.players[index]
 	var remembered: Array = _memory[tick][index]
 	var position_error: Vector3 = truth[0] - remembered[0]
@@ -138,7 +196,7 @@ func _correct(index: int, tick: int, truth: Array) -> void:
 		and position_error.length() < POSITION_TOLERANCE
 		and velocity_error.length() < VELOCITY_TOLERANCE
 	):
-		return
+		return false
 
 	var snap := position_error.length() > SNAP_DISTANCE
 	var is_own := index == _own_index
@@ -164,6 +222,7 @@ func _correct(index: int, tick: int, truth: Array) -> void:
 			entry[1] += velocity_fix
 			if change_state:
 				entry[2] = state
+	return snap
 
 
 func _on_props(props: Array) -> void:
