@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0.3098, 0.4745, 1)
+roughness = 0.3
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.1, 2.0, 3.12)
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(1, 0.5255, 0.6431, 1)
+roughness = 0.3
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4"]
+radius = 0.12
+height = 3.2
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_3")
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(3.12, 2.0, 0.1)
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.2275, 0.1255, 0.1882, 1)
+roughness = 0.7
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.55, 0.03, 2.3)
+material = SubResource("StandardMaterial3D_6")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(1, 0.5412, 0.2392, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(1, 0.5412, 0.2392, 1)
+emission_energy_multiplier = 1.2
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.18, 0.035, 2.1)
+material = SubResource("StandardMaterial3D_8")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(1, 0.8235, 0.2471, 1)
+roughness = 0.7
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.24, 0.18, 0.4)
+material = SubResource("StandardMaterial3D_10")
+
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.1
+radial_segments = 16
+rings = 1
+material = SubResource("StandardMaterial3D_10")
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.4, 0.1, 2.8)
+material = SubResource("StandardMaterial3D_6")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.2
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_15"]
+radius = 0.32
+height = 0.64
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_14")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16"]
+albedo_color = Color(0.08627, 0.08627, 0.1137, 1)
+roughness = 0.1
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_17"]
+radius = 0.166
+height = 0.332
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_16")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_18"]
+radius = 0.384
+height = 0.768
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_14")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_19"]
+radius = 0.2
+height = 0.4
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_16")
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_20"]
+radius = 0.1
+height = 1.2
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_6")
+
+
+[node name="Toaster" type="Node3D"]
+
+[node name="Side" type="MeshInstance3D" parent="."]
+position = Vector3(-1.55, 1, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SideEdge" type="MeshInstance3D" parent="."]
+position = Vector3(-1.55, 1.94, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CapsuleMesh_4")
+
+[node name="Side2" type="MeshInstance3D" parent="."]
+position = Vector3(1.55, 1, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="SideEdge2" type="MeshInstance3D" parent="."]
+position = Vector3(1.55, 1.94, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CapsuleMesh_4")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, -1.55)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Slot" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 2.005, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+position = Vector3(-0.65, 2.01, 0)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Slot2" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 2.005, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Glow2" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 2.01, 0)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+position = Vector3(1.72, 1.35, 0.6)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Dial" type="MeshInstance3D" parent="."]
+position = Vector3(1.65, 0.6, 0.6)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+position = Vector3(-1.2, -0.04, 0)
+mesh = SubResource("BoxMesh_13")
+
+[node name="Foot2" type="MeshInstance3D" parent="."]
+position = Vector3(1.2, -0.04, 0)
+mesh = SubResource("BoxMesh_13")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.55, 1.25, 1.5)
+mesh = SubResource("SphereMesh_15")
+
+[node name="Pupil" type="MeshInstance3D" parent="."]
+position = Vector3(-0.598, 1.218, 1.718)
+mesh = SubResource("SphereMesh_17")
+
+[node name="Eye2" type="MeshInstance3D" parent="."]
+position = Vector3(0.55, 1.25, 1.5)
+mesh = SubResource("SphereMesh_18")
+
+[node name="Pupil2" type="MeshInstance3D" parent="."]
+position = Vector3(0.4924, 1.212, 1.761)
+mesh = SubResource("SphereMesh_19")
+
+[node name="Grin" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.6, 1.52)
+rotation_degrees = Vector3(0, 0, 88)
+mesh = SubResource("CapsuleMesh_20")

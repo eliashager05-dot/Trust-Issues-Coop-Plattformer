@@ -73,6 +73,20 @@ of command N and corrects the present by part of the difference.
 
 Only the host decides about falls and respawning. Loose props are sent 10 times a second.
 
+## Levels
+
+A level is a scene with a `Level` script on its root, built from `Block` and the parts in
+`src/world/parts`. `levels/first_climb.tscn` is the real one, `levels/playground.tscn` is for tests.
+
+- **MovingBlock** glides, swings on a chain or spins. Its pose is a function of `Level.clock`.
+- **CollapsingBlock** drops shortly after somebody steps on it, and comes back.
+- **PlateBlock** moves while a **PressurePlate** is held down.
+- **BouncePad** throws players up. **Swatter** (wrecking ball or spinning bar) knocks them over.
+- **Checkpoint** and **HiddenDuck** keep progress.
+
+`CoopSimulation` calls `Level.advance()` before the players move and `Level.react()` after. Parts never
+move by themselves, so online play only has to agree on the clock and on `Level.save_state()`.
+
 ## Physics layers
 
 1 world, 2 players, 3 rope, 4 props, 5 ragdolls. Rope links ignore players and each other.

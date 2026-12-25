@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/audio/level_sounds.gd" id="1_level_sounds"]
+
+[node name="LevelSounds" type="Node"]
+script = ExtResource("1_level_sounds")
+
+[node name="Tunes" type="AudioStreamPlayer" parent="."]
+
+[node name="Ducks" type="AudioStreamPlayer" parent="."]
+
+[node name="Hits" type="AudioStreamPlayer" parent="."]
+
+[node name="Blocks" type="AudioStreamPlayer" parent="."]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]

@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.15
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 1
+height = 2
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.3725, 0.8392, 0.7059, 1)
+roughness = 0.2
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.56
+height = 1.12
+radial_segments = 20
+rings = 10
+material = SubResource("StandardMaterial3D_3")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.08627, 0.08627, 0.1137, 1)
+roughness = 0.1
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+radius = 0.32
+height = 0.64
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_5")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.7
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+material = SubResource("StandardMaterial3D_7")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(1, 0.3098, 0.4745, 1)
+roughness = 0.7
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_10"]
+radius = 1.05
+height = 2.1
+radial_segments = 24
+rings = 12
+material = SubResource("StandardMaterial3D_9")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.3569, 0.2275, 0.549, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_12"]
+radius = 0.05
+height = 0.45
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_11")
+
+
+[node name="FloatingEye" type="Node3D"]
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+
+[node name="Iris" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.62)
+scale = Vector3(1, 1, 0.75)
+mesh = SubResource("SphereMesh_4")
+
+[node name="Pupil" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.87)
+scale = Vector3(1, 1, 0.6)
+mesh = SubResource("SphereMesh_6")
+
+[node name="Glint" type="MeshInstance3D" parent="."]
+position = Vector3(0.14, 0.16, 1.04)
+mesh = SubResource("SphereMesh_8")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, -0.12)
+rotation_degrees = Vector3(-12, 0, 0)
+scale = Vector3(1, 0.78, 1)
+mesh = SubResource("SphereMesh_10")
+
+[node name="Lash" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6511, 0.6971, 0.6128)
+rotation_degrees = Vector3(40, 0, 35)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Lash2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3592, 0.7288, 0.8025)
+rotation_degrees = Vector3(40, 0, 17.5)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Lash3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.74, 0.87)
+rotation_degrees = Vector3(40, 0, 0)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Lash4" type="MeshInstance3D" parent="."]
+position = Vector3(0.3592, 0.7288, 0.8025)
+rotation_degrees = Vector3(40, 0, -17.5)
+mesh = SubResource("CapsuleMesh_12")
+
+[node name="Lash5" type="MeshInstance3D" parent="."]
+position = Vector3(0.6511, 0.6971, 0.6128)
+rotation_degrees = Vector3(40, 0, -35)
+mesh = SubResource("CapsuleMesh_12")

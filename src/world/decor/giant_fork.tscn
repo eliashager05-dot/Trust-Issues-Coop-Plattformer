@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.7647, 0.8078, 0.8706, 1)
+roughness = 0.25
+metallic = 0.45
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2"]
+radius = 0.2
+height = 4.9
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.42
+height = 0.84
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.5, 0.8, 0.3)
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5"]
+radius = 0.13
+height = 1.9
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6"]
+radius = 0.13
+height = 1.65
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7"]
+radius = 0.13
+height = 2.0
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_1")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.2
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+radius = 0.24
+height = 0.48
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_8")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(0.08627, 0.08627, 0.1137, 1)
+roughness = 0.1
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_11"]
+radius = 0.125
+height = 0.25
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_10")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_12"]
+radius = 0.3
+height = 0.6
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_8")
+
+
+[sub_resource type="SphereMesh" id="SphereMesh_13"]
+radius = 0.156
+height = 0.312
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_10")
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+albedo_color = Color(0.1333, 0.1882, 0.2902, 1)
+roughness = 0.7
+
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_15"]
+radius = 0.05
+height = 0.4
+radial_segments = 12
+rings = 4
+material = SubResource("StandardMaterial3D_14")
+
+
+[node name="GiantFork" type="Node3D"]
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.4, 0)
+mesh = SubResource("CapsuleMesh_2")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.6, 0)
+scale = Vector3(1, 1.3, 0.6)
+mesh = SubResource("SphereMesh_3")
+
+[node name="Palm" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.1, 0)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Tine" type="MeshInstance3D" parent="."]
+position = Vector3(-0.6, 6.1, 0)
+rotation_degrees = Vector3(0, 0, 3)
+mesh = SubResource("CapsuleMesh_5")
+
+[node name="Tine2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2, 6.1, 0)
+mesh = SubResource("CapsuleMesh_6")
+
+[node name="Tine3" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 6.1, 0)
+mesh = SubResource("CapsuleMesh_7")
+
+[node name="Tine4" type="MeshInstance3D" parent="."]
+position = Vector3(0.6, 6.1, 0)
+rotation_degrees = Vector3(0, 0, -9)
+mesh = SubResource("CapsuleMesh_5")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.32, 5.1, 0.22)
+mesh = SubResource("SphereMesh_9")
+
+[node name="Pupil" type="MeshInstance3D" parent="."]
+position = Vector3(-0.272, 5.172, 0.3832)
+mesh = SubResource("SphereMesh_11")
+
+[node name="Eye2" type="MeshInstance3D" parent="."]
+position = Vector3(0.32, 5.1, 0.22)
+mesh = SubResource("SphereMesh_12")
+
+[node name="Pupil2" type="MeshInstance3D" parent="."]
+position = Vector3(0.38, 5.19, 0.424)
+mesh = SubResource("SphereMesh_13")
+
+[node name="Mouth" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.75, 0.2)
+rotation_degrees = Vector3(0, 0, 100)
+mesh = SubResource("CapsuleMesh_15")

@@ -16,10 +16,11 @@ signal commands_received(packet: PackedByteArray)
 signal snapshot_received(snapshot: Array)
 signal props_received(props: Array)
 signal respawn_requested
+signal restart_requested
 
 const DEFAULT_PORT := 24565
 ## Raise this whenever messages change, so that mismatched games refuse politely.
-const PROTOCOL := 1
+const PROTOCOL := 2
 const CONNECT_TIMEOUT := 10.0
 const GAME_SCENE := "res://scenes/game.tscn"
 const MENU_SCENE := "res://scenes/main_menu.tscn"
@@ -150,6 +151,10 @@ func request_respawn() -> void:
 	_send(&"_receive_respawn_request", [])
 
 
+func request_restart() -> void:
+	_send(&"_receive_restart_request", [])
+
+
 ## Round trip time in milliseconds.
 func ping() -> int:
 	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
@@ -246,3 +251,9 @@ func _receive_props(props: Array) -> void:
 func _receive_respawn_request() -> void:
 	if _hosting:
 		respawn_requested.emit()
+
+
+@rpc("any_peer", "reliable")
+func _receive_restart_request() -> void:
+	if _hosting:
+		restart_requested.emit()
