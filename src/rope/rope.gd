@@ -62,6 +62,7 @@ var reel := 0.0
 var _links: Array[RigidBody3D] = []
 var _joints: Array[PinJoint3D] = []
 var _was_tight := false
+var _path_to_lay := PackedVector3Array()
 var _ticks_until_build := 0
 
 
@@ -77,7 +78,11 @@ func attach(a: Player, b: Player) -> void:
 ## The new chain appears a moment later. The physics engine first has to move the
 ## players to their new place, and it does that as one enormously fast motion
 ## that would whip any link already attached to them.
-func rebuild() -> void:
+##
+## The path, if given, says which corners the new chain has to go around. It
+## should start at player A and end at player B.
+func rebuild(path := PackedVector3Array()) -> void:
+	_path_to_lay = path
 	for node: Node in _joints + _links:
 		remove_child(node)
 		node.queue_free()
@@ -90,13 +95,16 @@ func rebuild() -> void:
 
 
 func _build() -> void:
-	var points := _initial_points()
+	var points := _initial_points() if _path_to_lay.size() < 3 else _points_along_path()
 	for i in link_count:
 		_links.append(_create_link(points[i], points[i + 1]))
 	_joints.append(_create_joint(points[0], player_a, _links[0]))
 	for i in range(1, link_count):
 		_joints.append(_create_joint(points[i], _links[i - 1], _links[i]))
 	_joints.append(_create_joint(points[link_count], _links[link_count - 1], player_b))
+	if _path_to_lay.size() >= 3:
+		# The links were squeezed onto a path that is shorter than the rope.
+		_apply_link_length()
 
 
 ## Length of the relaxed rope, without what has been reeled in.
@@ -222,6 +230,23 @@ func _apply_link_length() -> void:
 			PhysicsServer3D.pin_joint_set_local_a(joint, half)
 		if i < link_count:
 			PhysicsServer3D.pin_joint_set_local_b(joint, -half)
+
+
+## Evenly spaced points from player A to player B around the given corners.
+func _points_along_path() -> PackedVector3Array:
+	_path_to_lay[0] = player_a.rope_anchor.global_position
+	_path_to_lay[-1] = player_b.rope_anchor.global_position
+	var step := _path_length(_path_to_lay) / link_count
+	var points := PackedVector3Array([_path_to_lay[0]])
+	var walked := 0.0
+	for i in range(1, _path_to_lay.size()):
+		var from := _path_to_lay[i - 1]
+		var length := from.distance_to(_path_to_lay[i])
+		while points.size() < link_count and points.size() * step <= walked + length:
+			points.append(from.move_toward(_path_to_lay[i], points.size() * step - walked))
+		walked += length
+	points.append(_path_to_lay[-1])
+	return points
 
 
 ## An upright arc with the full length of the rope, so a new rope starts relaxed

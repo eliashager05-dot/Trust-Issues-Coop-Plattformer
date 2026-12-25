@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/game/game.gd" id="1_game"]
-[ext_resource type="PackedScene" path="res://levels/playground.tscn" id="2_playground"]
+[ext_resource type="PackedScene" path="res://levels/first_climb.tscn" id="2_first_climb"]
 [ext_resource type="Script" path="res://src/simulation/coop_simulation.gd" id="3_coop_simulation"]
 [ext_resource type="Script" path="res://src/player/local_command_source.gd" id="4_local_command_source"]
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="5_player"]
@@ -13,10 +13,11 @@
 [ext_resource type="PackedScene" path="res://src/ui/pause_menu.tscn" id="11_pause_menu"]
 [ext_resource type="PackedScene" path="res://src/audio/player_sounds.tscn" id="12_player_sounds"]
 [ext_resource type="PackedScene" path="res://src/audio/rope_sounds.tscn" id="13_rope_sounds"]
+[ext_resource type="PackedScene" path="res://src/audio/level_sounds.tscn" id="14_level_sounds"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1_game")
-level_scene = ExtResource("2_playground")
+level_scene = ExtResource("2_first_climb")
 
 [node name="Players" type="Node" parent="."]
 
@@ -41,6 +42,9 @@ pan = 0.35
 [node name="Rope" parent="." instance=ExtResource("8_rope")]
 
 [node name="Sounds" parent="Rope" instance=ExtResource("13_rope_sounds")]
+
+[node name="LevelSounds" parent="." instance=ExtResource("14_level_sounds")]
+unique_name_in_owner = true
 
 [node name="CoopSimulation" type="Node" parent="."]
 script = ExtResource("3_coop_simulation")
@@ -89,13 +93,13 @@ positional_shadow_atlas_size = 0
 
 [node name="PlayerOne" type="Node" parent="Input" node_paths=PackedStringArray("camera")]
 script = ExtResource("4_local_command_source")
-action_prefix = "p1"
+action_prefixes = Array[String](["p1"])
 camera = NodePath("../../Screen/Views/Left/SubViewport/OrbitCamera")
 use_mouse_look = true
 
 [node name="PlayerTwo" type="Node" parent="Input" node_paths=PackedStringArray("camera")]
 script = ExtResource("4_local_command_source")
-action_prefix = "p2"
+action_prefixes = Array[String](["p2"])
 camera = NodePath("../../Screen/Views/Right/SubViewport/OrbitCamera")
 use_mouse_look = false
 

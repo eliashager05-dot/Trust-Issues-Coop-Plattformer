@@ -21,6 +21,7 @@ enum State { NORMAL, TUMBLING, HANGING, CLIMBING }
 ## How long a pull from the rope still counts as "held up by the rope".
 const ROPE_SUPPORT_TIME := 0.15
 const WORLD_LAYER := 1
+const RADIUS := 0.4
 ## A tumbling player curls up into a ball of this height.
 const TUMBLE_HEIGHT := 0.8
 const MAX_CLIMB_TIME := 0.8
@@ -35,6 +36,8 @@ var state := State.NORMAL
 var is_pulling := false
 ## Horizontal direction from a hanging player into the wall.
 var ledge_direction := Vector3.ZERO
+## What the player landed on or walked onto in the last tick, or null.
+var floor_body: Node3D
 
 var _coyote_left := 0.0
 var _jump_buffer_left := 0.0
@@ -45,6 +48,9 @@ var _wants_to_move := false
 var _tumble_time := 0.0
 var _tumble_grace_left := 0.0
 var _ledge_point := Vector3.ZERO
+## The thing the ledge belongs to, which may move, and the point in its space.
+var _ledge_body: Node3D
+var _ledge_local := Vector3.ZERO
 var _ledge_cooldown_left := 0.0
 var _climb_time := 0.0
 var _standing_height := 0.0
@@ -96,6 +102,7 @@ func apply_rope_impulse(impulse: Vector3, delta: float) -> void:
 
 
 func move() -> void:
+	floor_body = null
 	if state == State.HANGING or state == State.CLIMBING:
 		_move_on_ledge()
 		return
@@ -106,6 +113,7 @@ func move() -> void:
 	move_and_slide()
 	velocity = velocity.limit_length(settings.max_flung_speed)
 	_push_props(velocity_before)
+	_find_floor()
 	if state == State.TUMBLING:
 		_bounce(velocity_before)
 	elif is_on_floor() and not was_on_floor:
@@ -122,6 +130,27 @@ func tumble(impact_speed: float) -> void:
 	_can_cut_jump = false
 	_set_height(TUMBLE_HEIGHT)
 	tumbled.emit(impact_speed)
+
+
+## Hit by something big. Returns false if the player is already down.
+func knock(new_velocity: Vector3) -> bool:
+	if state == State.TUMBLING or _tumble_grace_left > 0.0:
+		return false
+	velocity = new_velocity
+	tumble(new_velocity.length())
+	return true
+
+
+## Thrown into the air by a bounce pad.
+func launch(up_speed: float) -> void:
+	velocity.y = up_speed
+	_coyote_left = 0.0
+	_can_cut_jump = false
+	floor_body = null
+
+
+func get_height() -> float:
+	return (_collider.shape as CapsuleShape3D).height
 
 
 ## The rope just went tight. Bracing players hold on, everyone else may go flying.
@@ -148,6 +177,32 @@ func teleport(target: Transform3D) -> void:
 	state = State.NORMAL
 	_set_height(_standing_height)
 	reset_physics_interpolation()
+
+
+## Everything a machine needs to know to continue this player's movement.
+func save_state() -> Array:
+	return [
+		global_position, velocity, state, _ledge_point, ledge_direction, _tumble_time, _climb_time
+	]
+
+
+## Takes over what the player is doing. Position and velocity are left alone,
+## because those get corrected smoothly.
+func load_state(saved: Array) -> void:
+	var new_state: State = saved[2]
+	if new_state == State.TUMBLING:
+		_tumble_grace_left = 0.0
+		tumble((saved[1] as Vector3).length())
+	elif state == State.TUMBLING:
+		_set_height(_standing_height)
+	state = new_state
+	if _ledge_point.distance_to(saved[3]) > 0.5:
+		# Not the ledge this machine knows about.
+		_ledge_body = null
+	_ledge_point = saved[3]
+	ledge_direction = saved[4]
+	_tumble_time = saved[5]
+	_climb_time = saved[6]
 
 
 func is_held_by_rope() -> bool:
@@ -242,6 +297,14 @@ func _push_props(velocity_before: Vector3) -> void:
 		)
 
 
+func _find_floor() -> void:
+	if not is_on_floor():
+		return
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_normal().y > 0.7:
+			floor_body = get_slide_collision(i).get_collider() as Node3D
+
+
 func _land(impact_speed: float) -> void:
 	landed.emit(impact_speed)
 	if impact_speed > settings.tumble_head_bonk_speed:
@@ -321,6 +384,8 @@ func _try_grab_ledge(wish: Vector3) -> void:
 		return
 	_ledge_point = Vector3(wall_position.x, (edge.position as Vector3).y, wall_position.z)
 	ledge_direction = into_wall
+	_ledge_body = edge.collider
+	_ledge_local = _ledge_body.global_transform.affine_inverse() * _ledge_point
 	# There must be room to stand on top.
 	var on_top := _ledge_point + into_wall * 0.45 + Vector3.UP * 0.05
 	if test_move(Transform3D(global_basis, on_top), Vector3.UP * 0.01):
@@ -337,7 +402,14 @@ func _cast_ray(from: Vector3, motion: Vector3) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
+## Ledges of moving platforms take the player along.
+func _follow_ledge() -> void:
+	if is_instance_valid(_ledge_body):
+		_ledge_point = _ledge_body.global_transform * _ledge_local
+
+
 func _apply_hang(command: PlayerCommand) -> void:
+	_follow_ledge()
 	velocity = Vector3.ZERO
 	if command.jump_pressed:
 		state = State.CLIMBING
@@ -349,6 +421,7 @@ func _apply_hang(command: PlayerCommand) -> void:
 
 func _apply_climb(delta: float) -> void:
 	_climb_time += delta
+	_follow_ledge()
 	if global_position.y < _ledge_point.y + 0.03:
 		velocity = Vector3.UP * settings.climb_speed
 	else:

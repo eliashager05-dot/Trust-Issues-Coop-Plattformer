@@ -13,3 +13,12 @@ var jump_pressed := false
 var jump_held := false
 ## True for as long as the player hauls in the rope and braces.
 var pull_held := false
+
+
+## The same command one tick later: buttons are still down, but not newly so.
+func duplicate_held() -> PlayerCommand:
+	var copy := PlayerCommand.new()
+	copy.move = move
+	copy.jump_held = jump_held
+	copy.pull_held = pull_held
+	return copy

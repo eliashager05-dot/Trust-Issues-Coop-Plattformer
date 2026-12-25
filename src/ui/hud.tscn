@@ -38,6 +38,34 @@ font_color = Color(1, 1, 1, 1)
 outline_size = 6
 outline_color = Color(0.1686, 0.1294, 0.251, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ducks"]
+font_size = 22
+font_color = Color(1, 0.8235, 0.2471, 1)
+outline_size = 6
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 52
+font_color = Color(1, 0.702, 0.3608, 1)
+outline_size = 12
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 48.0
+content_margin_top = 28.0
+content_margin_right = 48.0
+content_margin_bottom = 28.0
+bg_color = Color(0.3569, 0.2275, 0.549, 0.93)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.1686, 0.1294, 0.251, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
@@ -89,6 +117,32 @@ offset_bottom = 60
 text = "Falls: 0"
 horizontal_alignment = 2
 label_settings = SubResource("LabelSettings_3")
+
+[node name="Network" type="Label" parent="."]
+visible = false
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -424
+offset_top = 60
+offset_right = -24
+offset_bottom = 90
+horizontal_alignment = 2
+label_settings = SubResource("LabelSettings_5")
+
+[node name="Ducks" type="Label" parent="."]
+visible = false
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -424
+offset_top = 56
+offset_right = -24
+offset_bottom = 90
+horizontal_alignment = 2
+label_settings = SubResource("LabelSettings_ducks")
 
 [node name="Message" type="Label" parent="."]
 anchor_left = 0
@@ -144,3 +198,59 @@ autowrap_mode = 2
 text = "Arrows move   Right Shift or Enter jump   J L I K look   Right Ctrl or O: pull rope
 First gamepad: sticks, A and X     R respawn   F1 hide help   Esc pause"
 label_settings = SubResource("LabelSettings_6")
+
+[node name="Single" type="Label" parent="Help"]
+visible = false
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 24
+offset_top = 0
+offset_right = -24
+offset_bottom = 0
+vertical_alignment = 2
+text = "WASD move   Space jump   Mouse look   E or click: pull rope
+Gamepad: sticks, A jump, X pull     R respawn   F1 hide help   Esc menu"
+label_settings = SubResource("LabelSettings_5")
+
+[node name="Finish" type="CenterContainer" parent="."]
+visible = false
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Finish"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="Finish/Card"]
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Finish/Card/Lines"]
+text = "You made it. Together!"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_title")
+
+[node name="FinishStats" type="Label" parent="Finish/Card/Lines"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_3")
+
+[node name="FinishVerdict" type="Label" parent="Finish/Card/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+horizontal_alignment = 1
+autowrap_mode = 2
+label_settings = SubResource("LabelSettings_ducks")
+
+[node name="Hint" type="Label" parent="Finish/Card/Lines"]
+text = "Press Esc for the menu"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_5")

@@ -1,0 +1,411 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/main_menu.gd" id="1_main_menu"]
+[ext_resource type="PackedScene" path="res://src/world/block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://src/world/decor/giant_duck.tscn" id="3_duck"]
+[ext_resource type="PackedScene" path="res://src/world/decor/tree.tscn" id="4_tree"]
+[ext_resource type="PackedScene" path="res://src/world/decor/mushroom.tscn" id="5_mushroom"]
+[ext_resource type="PackedScene" path="res://src/world/decor/cloud.tscn" id="6_cloud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.2471, 0.6549, 1, 1)
+sky_horizon_color = Color(0.8039, 0.9333, 1, 1)
+ground_bottom_color = Color(0.5608, 0.8157, 1, 1)
+ground_horizon_color = Color(0.8039, 0.9333, 1, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 3
+adjustment_enabled = true
+adjustment_saturation = 1.2
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.8235, 0.2471, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1686, 0.1294, 0.251, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.902, 0.5137, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1686, 0.1294, 0.251, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.702, 0.3608, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1686, 0.1294, 0.251, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.7529, 0.7373, 0.8, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1686, 0.1294, 0.251, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="Field"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.9569, 0.8784, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1686, 0.1294, 0.251, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Theme" id="Theme"]
+default_font_size = 26
+Button/colors/font_color = Color(0.1686, 0.1294, 0.251, 1)
+Button/colors/font_hover_color = Color(0.1686, 0.1294, 0.251, 1)
+Button/colors/font_pressed_color = Color(0.1686, 0.1294, 0.251, 1)
+Button/colors/font_focus_color = Color(0.1686, 0.1294, 0.251, 1)
+Button/colors/font_hover_pressed_color = Color(0.1686, 0.1294, 0.251, 1)
+Button/colors/font_disabled_color = Color(0.3686, 0.3294, 0.451, 1)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/focus = SubResource("ButtonFocus")
+Button/styles/disabled = SubResource("ButtonDisabled")
+LineEdit/colors/font_color = Color(0.1686, 0.1294, 0.251, 1)
+LineEdit/colors/font_uneditable_color = Color(0.1686, 0.1294, 0.251, 1)
+LineEdit/colors/caret_color = Color(0.1686, 0.1294, 0.251, 1)
+LineEdit/colors/font_placeholder_color = Color(0.1686, 0.1294, 0.251, 0.5)
+LineEdit/styles/normal = SubResource("Field")
+LineEdit/styles/read_only = SubResource("Field")
+LineEdit/styles/focus = SubResource("ButtonFocus")
+
+[sub_resource type="LabelSettings" id="TitleLabel"]
+font_size = 110
+font_color = Color(1, 0.5412, 0.2392, 1)
+outline_size = 26
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="JokeLabel"]
+font_size = 30
+font_color = Color(1, 1, 1, 1)
+outline_size = 9
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="HeadingLabel"]
+font_size = 34
+font_color = Color(1, 1, 1, 1)
+outline_size = 10
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="BodyLabel"]
+font_size = 22
+font_color = Color(1, 1, 1, 1)
+outline_size = 7
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="AddressLabel"]
+font_size = 38
+font_color = Color(1, 0.9451, 0.6588, 1)
+outline_size = 10
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[sub_resource type="LabelSettings" id="MessageLabel"]
+font_size = 26
+font_color = Color(1, 0.8784, 0.4, 1)
+outline_size = 9
+outline_color = Color(0.1686, 0.1294, 0.251, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme")
+script = ExtResource("1_main_menu")
+
+[node name="Backdrop" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="Backdrop"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Backdrop/SubViewport"]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="Backdrop/SubViewport"]
+rotation_degrees = Vector3(-45, 35, 0)
+light_color = Color(1, 0.9451, 0.8392, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="Backdrop/SubViewport"]
+position = Vector3(0, 2.4, 9)
+rotation_degrees = Vector3(-4, 0, 0)
+fov = 55.0
+current = true
+
+[node name="LeftIsland" parent="Backdrop/SubViewport" instance=ExtResource("2_block")]
+position = Vector3(-6, 0, 0)
+size = Vector3(5, 3, 5)
+
+[node name="RightIsland" parent="Backdrop/SubViewport" instance=ExtResource("2_block")]
+position = Vector3(6.2, 0.4, -1)
+size = Vector3(5, 3, 5)
+top_color = Color(1, 0.5608, 0.6706, 1)
+side_color = Color(0.549, 0.2902, 0.4196, 1)
+
+[node name="TreeLeft" parent="Backdrop/SubViewport" instance=ExtResource("4_tree")]
+position = Vector3(-6.6, 0, -0.5)
+rotation_degrees = Vector3(0, 165, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="MushroomLeft" parent="Backdrop/SubViewport" instance=ExtResource("5_mushroom")]
+position = Vector3(-4.6, 0, 1)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="TreeRight" parent="Backdrop/SubViewport" instance=ExtResource("4_tree")]
+position = Vector3(7.4, 0.4, -1.6)
+rotation_degrees = Vector3(0, 200, 0)
+
+[node name="MushroomRight" parent="Backdrop/SubViewport" instance=ExtResource("5_mushroom")]
+position = Vector3(4.8, 0.4, 0.3)
+
+[node name="Duck" parent="Backdrop/SubViewport" instance=ExtResource("3_duck")]
+position = Vector3(9, 2.5, -14)
+rotation_degrees = Vector3(0, -150, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Cloud1" parent="Backdrop/SubViewport" instance=ExtResource("6_cloud")]
+position = Vector3(-9, 6, -14)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Cloud2" parent="Backdrop/SubViewport" instance=ExtResource("6_cloud")]
+position = Vector3(4, 8, -20)
+rotation_degrees = Vector3(0, 70, 0)
+scale = Vector3(2.2, 2.2, 2.2)
+
+[node name="Cloud3" parent="Backdrop/SubViewport" instance=ExtResource("6_cloud")]
+position = Vector3(-3, -2.5, -8)
+rotation_degrees = Vector3(0, 140, 0)
+scale = Vector3(2, 2, 2)
+
+[node name="Cloud4" parent="Backdrop/SubViewport" instance=ExtResource("6_cloud")]
+position = Vector3(4, -3, -4)
+rotation_degrees = Vector3(0, 210, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Column" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Column"]
+layout_mode = 2
+text = "TRUST ISSUES"
+label_settings = SubResource("TitleLabel")
+horizontal_alignment = 1
+
+[node name="Joke" type="Label" parent="Center/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Two friends. One rope. Zero trust."
+label_settings = SubResource("JokeLabel")
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Center/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 76)
+text = ""
+label_settings = SubResource("MessageLabel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainPage" type="VBoxContainer" parent="Center/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayHere" type="Button" parent="Center/Column/MainPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play on this PC"
+
+[node name="HostGame" type="Button" parent="Center/Column/MainPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Host online game"
+
+[node name="JoinGame" type="Button" parent="Center/Column/MainPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Join online game"
+
+[node name="Quit" type="Button" parent="Center/Column/MainPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"
+
+[node name="HostPage" type="VBoxContainer" parent="Center/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Center/Column/HostPage"]
+layout_mode = 2
+text = "Waiting for your friend..."
+label_settings = SubResource("HeadingLabel")
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Center/Column/HostPage"]
+layout_mode = 2
+text = "Same network? They type in one of these:"
+label_settings = SubResource("BodyLabel")
+horizontal_alignment = 1
+
+[node name="Addresses" type="Label" parent="Center/Column/HostPage"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "192.168.0.12:24565"
+label_settings = SubResource("AddressLabel")
+horizontal_alignment = 1
+
+[node name="Internet" type="Label" parent="Center/Column/HostPage"]
+layout_mode = 2
+text = "Playing over the internet needs a VPN or an open UDP port.
+The README explains both."
+label_settings = SubResource("BodyLabel")
+horizontal_alignment = 1
+
+[node name="Copy" type="Button" parent="Center/Column/HostPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Copy address"
+
+[node name="HostCancel" type="Button" parent="Center/Column/HostPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cancel"
+
+[node name="JoinPage" type="VBoxContainer" parent="Center/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Center/Column/JoinPage"]
+layout_mode = 2
+text = "Your friend's address"
+label_settings = SubResource("HeadingLabel")
+horizontal_alignment = 1
+
+[node name="Address" type="LineEdit" parent="Center/Column/JoinPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+placeholder_text = "192.168.0.12"
+alignment = 1
+
+[node name="Join" type="Button" parent="Center/Column/JoinPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Join"
+
+[node name="JoinCancel" type="Button" parent="Center/Column/JoinPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Cancel"
